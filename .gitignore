@@ -1,2 +1,4 @@
 *.swp
 .DS_Store
+# Prueba de interfaz: borra el progreso guardado, no debe publicarse junto a la web
+test/ui.html

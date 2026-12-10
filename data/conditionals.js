@@ -7,6 +7,13 @@
   subtitle: "Condicionales, wish / if only y sus variantes formales",
   block: "Verbos",
   icon: "🔀",
+  // Palabras de pronunciación delicada: se muestra su IPA (británico) solo la primera vez que aparecen en la teoría.
+  ipa: {
+    unless: "ənˈles", whether: "ˈweðə", would: "wʊd", though: "ðəʊ", provided: "prəˈvaɪdɪd",
+    otherwise: "ˈʌðəwaɪz", suppose: "səˈpəʊz", stubborn: "ˈstʌbən", apologised: "əˈpɒlədʒaɪzd",
+    available: "əˈveɪləbl", technology: "tekˈnɒlədʒi", determination: "dɪˌtɜːmɪˈneɪʃn",
+    imagine: "ɪˈmædʒɪn", happen: "ˈhæpən", college: "ˈkɒlɪdʒ"
+  },
 
   theory: [
     { id: "mapa", level: "B2", title: "El mapa de los condicionales", html: `
@@ -46,7 +53,7 @@
         <li><b>as long as / provided (that)</b> = siempre que: <span class="en">You can borrow it as long as you bring it back.</span></li>
         <li><b>in case</b> = por si: <span class="en">Take a coat in case it gets cold.</span> Lo llevas pase lo que pase; con <i>if</i> solo lo llevas si hace frío.</li>
       </ul>` },
-    { id: "pron", level: "B2", title: "Cómo suena: contracciones y formas débiles", html: `
+    { id: "pron", level: "B2", ipa: false, title: "Cómo suena: contracciones y formas débiles", html: `
       <p>Al hablar casi nadie pronuncia <i>I would have</i> entero. Pulsa 🔊 para oír cada forma.</p>
       <table class="grid">
         <tr><th>Escrito</th><th>Suena</th><th>Fíjate</th></tr>
@@ -434,7 +441,76 @@
         "No hay will ni would justo después de if.",
         "Reto C1: he incluido una inversión (Had I…, Were I to…)."
       ],
-      model: "Ten years ago I turned down a place at a university in Edinburgh. If I had accepted it, I would have studied marine biology, and I would probably be living by the sea now. I sometimes wish I had been braver. Had I known how much I would love the ocean, I might have chosen differently. Still, if I hadn't stayed, I would never have met my closest friends." }
+      plan: [
+        "Elige la decisión: un trabajo, un estudio, una mudanza, una persona.",
+        "Anota qué pasó de verdad y qué habría pasado con la otra opción.",
+        "Piensa en una consecuencia que dure hasta hoy (para el condicional mixto)."
+      ],
+      words: [60, 100],
+      model: "Ten years ago I turned down a place at a university in Edinburgh. If I had accepted it, I would have studied marine biology, and I would probably be living by the sea now. I sometimes wish I had been braver. Had I known how much I would love the ocean, I might have chosen differently. Still, if I hadn't stayed, I would never have met my closest friends." },
+
+    { id: "redacta-correo", type: "write", icon: "📧", label: "Redacción", level: "B2",
+      title: "Un correo para organizar el fin de semana",
+      genre: "Correo informal", words: [100, 140], minutes: 15,
+      task: "Un amigo inglés viene a verte el fin de semana y te pregunta qué podéis hacer. Respóndele: propón dos planes, explica qué haréis según el tiempo que haga y dile qué debe traer.",
+      plan: [
+        "Saludo y una frase para reaccionar a su mensaje.",
+        "Plan A y plan B, cada uno con su condición (if it rains / unless / as long as).",
+        "Qué traer y por qué (in case).",
+        "Cierre con una pregunta para que te conteste."
+      ],
+      useful: ["If the weather's good, we could…", "Unless it pours down, we'll…", "As long as you don't mind walking, …", "Bring a jacket in case it gets cold.", "Let me know what you think!"],
+      checklist: [
+        "He usado al menos tres conectores distintos: if, unless, as long as, provided, in case.",
+        "Ningún will ni would justo después de if, unless o when.",
+        "unless no va con otra negación (unless it doesn't rain ✗).",
+        "Tono informal: contracciones, frases cortas, sin «Dear Sir»."
+      ],
+      model: "Hi Tom,\n\nGreat news that you're finally coming! I've been thinking about what we could do. If the weather's good on Saturday, we could hike up to the castle in the morning and have lunch by the river. Unless it pours down, the views are amazing. If it does rain, there's a brilliant science museum in the centre, and we can go for tapas afterwards as long as you're not too tired.\n\nBring some comfortable shoes, and pack a jacket in case it gets cold at night. It can drop to five degrees.\n\nWhat time does your train get in? I'll pick you up at the station.\n\nSee you soon,\nAlex",
+      next: "reescribe el correo para un compañero de trabajo con quien tienes menos confianza." },
+
+    { id: "redacta-articulo", type: "write", icon: "📰", label: "Redacción", level: "B2", exam: "B2 First · Writing Part 2 (artículo)",
+      title: "If I could change one thing about my town",
+      genre: "Artículo", words: [140, 190], minutes: 40,
+      task: "Una revista en inglés para estudiantes pide artículos con este título: «If I could change one thing about my town». Explica qué cambiarías, por qué y cómo mejoraría la vida de la gente.",
+      plan: [
+        "Título llamativo y una primera frase que hable al lector (una pregunta o una situación).",
+        "Párrafo 2: el problema tal como es hoy (presente).",
+        "Párrafo 3: tu cambio y sus consecuencias (segundo condicional).",
+        "Párrafo 4: un lamento o deseo (I wish / if only) y una frase final con gancho."
+      ],
+      useful: ["Have you ever tried to…?", "If I were in charge, the first thing I'd do is…", "Imagine a town where…", "Not only would it…, but it would also…", "I just wish the council would…"],
+      checklist: [
+        "Hay al menos tres segundos condicionales, y no todos empiezan por If.",
+        "He usado wish o if only con el tiempo correcto (wish + past / + would).",
+        "If I were (no was) en el registro más cuidado.",
+        "Hay una pregunta directa al lector, con su auxiliar bien colocado.",
+        "Cuatro párrafos, cada uno con una idea."
+      ],
+      model: "A Town for People, Not Cars\n\nHave you ever tried to cross the main avenue in my town at rush hour? If you have, you'll know why I'd ban cars from the centre.\n\nAt the moment, the old quarter is noisy, polluted and, frankly, dangerous for children and older people. Most streets are so narrow that pavements barely exist.\n\nIf I were in charge, I'd turn the whole centre into a pedestrian zone. Shops would benefit, because people who walk tend to stop and browse. The air would be cleaner, and families could finally use the squares as meeting places again. Buses and bikes would cover the gaps, and if residents needed a car, they could park on the edge of town.\n\nI just wish the council would stop seeing this as a radical idea. Dozens of European cities have done it. Imagine Saturday mornings with only footsteps and conversation. Wouldn't that be worth a short walk to the car park?",
+      next: "escribe la respuesta de un vecino que no está de acuerdo, con unless y as long as." },
+
+    { id: "redacta-propuesta", type: "write", icon: "📑", label: "Redacción", level: "C1", exam: "C1 Advanced · Writing Part 2 (propuesta)",
+      title: "Una propuesta formal con inversiones",
+      genre: "Propuesta", words: [220, 260], minutes: 45,
+      task: "Tu departamento quiere reducir el gasto en viajes de trabajo. El director pide propuestas: qué medidas tomar, qué pasaría si no se hace nada y qué riesgos tiene cada opción.",
+      plan: [
+        "Título y apartados con subtítulos: Introduction, Current situation, Recommendations, Conclusion.",
+        "Introducción: propósito de la propuesta en una o dos frases.",
+        "Situación actual y qué ocurrirá si no se actúa (Were we to… / Should costs…).",
+        "Dos recomendaciones, cada una con su condición (provided that, on condition that).",
+        "Conclusión con un balance (Had we acted earlier… / But for…)."
+      ],
+      useful: ["The aim of this proposal is to…", "Were the current trend to continue, …", "Should the board approve this measure, …", "provided that / on condition that / as long as", "Had these measures been introduced earlier, …", "But for the rise in fuel prices, …"],
+      checklist: [
+        "Al menos dos inversiones distintas (Should…, Were… to, Had…).",
+        "Un condicional mixto o tercero para hablar de lo que no se hizo.",
+        "provided that / on condition that en vez de repetir if.",
+        "Registro formal: sin contracciones, sin phrasal verbs coloquiales.",
+        "Subtítulos claros y una recomendación concreta."
+      ],
+      model: "Reducing Business Travel Costs\n\nIntroduction\nThe aim of this proposal is to suggest ways of cutting travel expenditure without damaging client relationships.\n\nCurrent situation\nTravel currently accounts for almost a fifth of the department's budget. Were the current trend to continue, this figure would exceed 25% within two years, leaving little room for training or new equipment. Moreover, many trips involve meetings that last less than two hours.\n\nRecommendations\nFirstly, internal meetings between our offices should be held online by default. Travel would be approved only on condition that the manager justified it in writing. Should a face-to-face meeting prove essential, staff would be expected to book at least three weeks in advance.\n\nSecondly, I recommend grouping client visits by region. Provided that schedules are coordinated, one trip could replace three or four separate ones.\n\nConclusion\nHad these measures been introduced last year, the department would have saved an estimated €40,000. But for the recent increase in fares, the problem might not seem urgent; however, the longer we delay, the harder it will be to change established habits. Should the board approve this proposal, a three-month trial could begin in January.",
+      next: "escribe el informe de resultados tras la prueba de tres meses, con if it hadn't been for." }
   ],
 
   // Recorrido de la unidad: cada etapa enlaza su teoría con su práctica.
@@ -442,12 +518,12 @@
     { title: "Los cuatro tipos básicos", level: "B2", desc: "Cero, primero, segundo y tercero", steps: [{ ex: "descubre", pre: true }, { t: "mapa" }, { t: "trampa" }, { ex: "huecos" }, { ex: "empareja" }] },
     { title: "Condicionales mixtos", level: "B2", desc: "Cuando condición y resultado no coinciden en el tiempo", steps: [{ t: "mixtos" }, { ex: "mixtos" }, { ex: "clasifica" }] },
     { title: "wish / if only", level: "B2", desc: "Deseos, lamentos y quejas", steps: [{ t: "wish" }, { ex: "wish-mcq" }, { ex: "wish-huecos" }] },
-    { title: "Otros conectores", level: "B2", desc: "unless, as long as, provided, in case", steps: [{ t: "conectores" }, { ex: "conectores" }] },
+    { title: "Otros conectores", level: "B2", desc: "unless, as long as, provided, in case", steps: [{ t: "conectores" }, { ex: "conectores" }, { ex: "redacta-correo" }] },
     { title: "Pronunciación", level: "B2", desc: "Contracciones y formas débiles", steps: [{ t: "pron" }, { ex: "oido" }, { ex: "dictado" }] },
-    { title: "Consolidación B2", level: "B2", desc: "Todo lo anterior, mezclado", steps: [{ ex: "opciones-b2" }, { ex: "detective" }, { ex: "kwt-b2" }, { ex: "traduce" }] },
+    { title: "Consolidación B2", level: "B2", desc: "Todo lo anterior, mezclado", steps: [{ ex: "opciones-b2" }, { ex: "detective" }, { ex: "kwt-b2" }, { ex: "traduce" }, { ex: "redacta-articulo" }] },
     { title: "Inversión y registro formal", level: "C1", desc: "Should, Were, Had; were to; but for", steps: [{ t: "inversion" }, { t: "wereto" }, { t: "butfor" }, { ex: "registro" }, { ex: "ordena" }] },
     { title: "Matices", level: "C1", desc: "if … will, unless frente a if not, whether, otras hipótesis", steps: [{ t: "ifwill" }, { t: "unlessnot" }, { t: "hipotesis" }, { ex: "gemelas" }, { ex: "intruso" }] },
-    { title: "Consolidación C1", level: "C1", desc: "Formato de examen y producción", steps: [{ ex: "opciones-c1" }, { ex: "cloze" }, { ex: "escribe" }] }
+    { title: "Consolidación C1", level: "C1", desc: "Formato de examen y producción", steps: [{ ex: "opciones-c1" }, { ex: "cloze" }, { ex: "escribe" }, { ex: "redacta-propuesta" }] }
   ],
   games: ["contrarreloj", "memory", "historia"],
 
