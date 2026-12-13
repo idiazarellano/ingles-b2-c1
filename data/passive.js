@@ -309,7 +309,7 @@
         { src: "They haven't told us anything about the changes.", key: "BEEN", pre: "We", post: "anything about the changes.", a: ["have not been told"], show: "haven't been told", why: "Present perfect pasivo con persona de sujeto." },
         { src: "They should have checked the figures before publishing.", key: "BEEN", pre: "The figures", post: "before publishing.", a: ["should have been checked"], show: "should have been checked", why: "Modal pasado pasivo." },
         { src: "I persuaded my landlord to fix the heating.", key: "GOT", pre: "I", post: "the heating.", a: ["got my landlord to fix"], show: "got my landlord to fix", why: "get sb to do." },
-        { src: "The flat is for sale.", key: "SOLD", pre: "The flat", post: ".", a: ["is being sold", "is going to be sold", "will be sold"], show: "is being sold", why: "Está en venta: is being sold." }
+        { src: "Someone has already bought the flat.", key: "SOLD", pre: "The flat", post: ".", a: ["has already been sold", "has been sold already"], show: "has already been sold", why: "Present perfect pasivo: has been + participio; already va tras has." }
       ] },
 
     { id: "infger", type: "mcq", icon: "🔤", label: "Elige", level: "C1",

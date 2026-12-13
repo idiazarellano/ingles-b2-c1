@@ -122,7 +122,7 @@
         { pre: "The nurse", post: "looked after me was very kind.", a: ["who", "that"], show: "who / that", why: "Persona y sujeto." },
         { pre: "I didn't understand", post: "he was saying.", a: ["what"], show: "what", why: "«lo que» = what." },
         { pre: "She failed the exam,", post: "surprised everybody.", a: ["which"], show: "which", why: "which retoma toda la frase. Nunca what ni that aquí." },
-        { pre: "Do you remember the summer", post: "it didn't stop raining?", a: ["when", "that"], show: "when", why: "Tiempo: when." }
+        { pre: "Do you remember the summer", post: "it didn't stop raining?", a: ["when", "that"], show: "when", why: "Tiempo: when (también that, o sin relativo: the summer it didn't stop raining)." }
       ] },
 
     { id: "omitir", type: "mcq", icon: "✂️", label: "Elige", level: "B2",
@@ -163,7 +163,7 @@
         { src: "El hombre cuyo coche robaron vive aquí.", a: ["the man whose car (was|got) stolen lives here"], show: "The man whose car was stolen lives here.", why: "cuyo = whose, no who his." },
         { src: "Es el libro que leí el verano pasado.", a: ["it ('s|is) the book (that |which )?i read last summer", "this is the book (that |which )?i read last summer"], show: "It's the book I read last summer.", why: "Sin it al final: no the book that I read it." },
         { src: "Lo que necesito es dormir.", a: ["what i need is (to sleep|sleep|some sleep)"], show: "What I need is some sleep.", why: "«lo que» = what." },
-        { src: "Llegó tarde, lo cual me molestó.", a: ["(he|she) (arrived|was|came) late which (annoyed|bothered|upset) me"], show: "He arrived late, which annoyed me.", why: "«lo cual» = which tras coma." },
+        { src: "Llegó tarde, lo cual me molestó.", a: ["(he|she) (arrived|was|came|turned up|showed up|got (there|here)) late which (annoyed|bothered|upset|irritated) me"], show: "He arrived late, which annoyed me.", why: "«lo cual» = which tras coma." },
         { src: "La gente que habla tres idiomas encuentra trabajo fácilmente.", a: ["(the )?people (who|that) speak (three|3) languages (find|get) (work|jobs|a job) easily", "(the )?people (who|that) speak (three|3) languages (easily find|easily get) (work|jobs|a job)"], show: "People who speak three languages find work easily.", why: "people es plural: who speak, find." },
         { src: "La persona con la que hablé fue muy amable.", a: ["the person (who |that |whom )?i (spoke|talked) (to|with) was (very )?(kind|nice|helpful)", "the person (to|with) whom i (spoke|talked) was (very )?(kind|nice|helpful)"], show: "The person I spoke to was very kind.", why: "Preposición al final (natural) o to whom (formal)." }
       ] },
@@ -231,7 +231,7 @@
         { src: "I was born in this hospital.", key: "WHERE", pre: "This is the hospital", post: "born.", a: ["where i was"], show: "where I was", why: "Lugar → where." },
         { src: "She lost her job, and that surprised everyone.", key: "WHICH", pre: "She lost her job,", post: "everyone.", a: ["which surprised"], show: "which surprised", why: "Relativo de frase." },
         { src: "I didn't hear the thing she said.", key: "WHAT", pre: "I didn't hear", post: "said.", a: ["what she"], show: "what she", why: "the thing that → what." },
-        { src: "I'm looking for my keys. Have you seen them?", key: "LOOKING", pre: "Have you seen the keys", post: "for?", a: ["(that |which )?i am looking"], show: "I'm looking", why: "Preposición al final, relativo omitido." }
+        { src: "I'm looking for my keys. Have you seen them?", key: "LOOKING", pre: "Have you seen the keys", post: "for?", a: ["(that |which )?i (am|have been) looking"], show: "I'm looking", why: "Preposición al final, relativo omitido." }
       ] },
 
     { id: "reducidas", type: "typed", icon: "🗜️", label: "Reduce", level: "C1",
@@ -284,7 +284,7 @@
         { q: "¿Cuál NO es correcta?", o: ["The book that I read it was long.", "The book I read was long.", "The book which I read was long.", "The book that I read was long."], c: 0, why: "Sobra it." },
         { q: "¿Cuál NO es correcta?", o: ["My dad, that is retired, cooks.", "My dad, who is retired, cooks.", "My dad, who's retired, cooks.", "My dad, now retired, cooks."], c: 0, why: "Explicativa: nunca that." },
         { q: "¿Cuál NO es correcta?", o: ["She was the first in arrive.", "She was the first to arrive.", "She was the first one to arrive.", "She was the first person to arrive."], c: 0, why: "the first + to + infinitivo." },
-        { q: "¿Cuál NO es correcta?", o: ["I've got two cats, both of them are black.", "I've got two cats, both of which are black.", "I've got two cats. Both of them are black.", "I've got two cats, and both of them are black."], c: 0, why: "Tras coma sin conjunción hace falta of which." }
+        { q: "¿Cuál NO es correcta?", o: ["I've got two cats, both of them are black.", "I've got two cats, both of which are black.", "I've got two cats. Both of them are black.", "I've got two cats, and both of them are black."], c: 0, why: "Dos oraciones unidas solo por coma (comma splice): en inglés cuidado hace falta of which, una conjunción (and) o un punto." }
       ] },
 
     { id: "cloze", type: "cloze", icon: "📝", label: "Texto con huecos", level: "B2-C1", exam: "B2 First / C1 Advanced · Use of English Part 2",
@@ -298,7 +298,7 @@
         { a: ["who|that"], show: "who" },
         { a: ["which"], show: "which" },
         { a: ["that|which"], show: "that" },
-        { a: ["whoever|anyone|everyone|anybody|everybody"], show: "Whoever" }
+        { a: ["whoever"], show: "Whoever" }
       ] },
 
     { id: "contrarreloj", type: "speed", icon: "⏱️", label: "Contrarreloj", level: "B2-C1",

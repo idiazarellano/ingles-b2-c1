@@ -139,7 +139,7 @@
       title: "the, a/an o nada",
       options: ["the", "a / an", "— (nada)"],
       items: [
-        { q: "___ people in this country eat dinner very late.", c: 2, why: "Generalización sobre la gente: sin artículo. (Aquí in this country no concreta un grupo cerrado, sigue siendo general.)" },
+        { q: "___ people usually have dinner later in Spain than in the UK.", c: 2, why: "Generalización sobre la gente: sin artículo." },
         { q: "___ people I met at the conference were very helpful.", c: 0, why: "Grupo concreto, definido por I met…: the." },
         { q: "My brother is ___ architect.", c: 1, why: "Profesión con contable singular: an architect." },
         { q: "___ life is too short to drink bad coffee.", c: 2, why: "La vida en general: life." },
@@ -241,7 +241,7 @@
         { src: "Un amigo mío vive en Dublín.", a: ["a friend of mine lives in dublin"], show: "A friend of mine lives in Dublin.", why: "a friend of mine, no of me." },
         { src: "Mi mujer y yo cenamos fuera.", a: ["my wife and i (had dinner|ate|went out for dinner|dined) out", "my wife and i (went out for dinner|had dinner out|ate out)"], show: "My wife and I had dinner out.", why: "La otra persona primero; I al final." },
         { src: "Unos amigos suyos (de él) vinieron a la boda.", a: ["some friends of his came to the wedding"], show: "Some friends of his came to the wedding.", why: "of his, no of him." },
-        { src: "El coche de mis padres es viejo.", a: ["my parents'? car is old"], show: "My parents' car is old.", why: "Plural en -s: solo apóstrofo." },
+        { src: "El coche de mis padres es viejo.", a: ["my parents ?'? car is old"], show: "My parents' car is old.", why: "Plural en -s: solo apóstrofo." },
         { src: "Me he roto el brazo.", a: ["i (have broken|broke) my arm"], show: "I've broken my arm.", why: "Partes del cuerpo: posesivo, no the." },
         { src: "La reunión de ayer fue muy larga.", a: ["yesterday 's meeting was (very|really) long"], show: "Yesterday's meeting was very long.", why: "Expresiones de tiempo admiten 's." }
       ] },
@@ -334,7 +334,7 @@
         { q: "A large ___ of complaints were received.", o: ["number", "amount", "deal", "quantity of"], c: 0, why: "Contable plural: a large number of." },
         { q: "The majority of respondents ___ satisfied with the service.", o: ["were", "was", "is", "has been"], c: 0, why: "El verbo concuerda con respondents (plural)." },
         { q: "Half of the money ___ spent on advertising.", o: ["was", "were", "are", "have been"], c: 0, why: "money es incontable: singular." },
-        { q: "The staff ___ unhappy about the new rota.", o: ["are", "is", "has", "was being"], c: 0, why: "staff (personal) suele ir en plural." },
+        { q: "The staff ___ unhappy about the new rota.", o: ["are", "is", "has", "was being"], c: 0, why: "staff (personal) va en plural en británico (en EE. UU. se oye is)." },
         { q: "The government ___ announced a new tax.", o: ["has", "have", "Both are possible", "are"], c: 2, why: "Colectivo: en británico, singular y plural son posibles." },
         { q: "Twenty per cent of the population ___ over 65.", o: ["is", "are", "were", "have"], c: 0, why: "population en singular: is." }
       ] },
@@ -381,7 +381,7 @@
         { a: ["few"], show: "few" },
         { a: ["no"], show: "no" },
         { a: ["has"], show: "has" },
-        { a: ["each|every|everyone|all"], show: "each" }
+        { a: ["each|every one"], show: "each" }
       ] },
 
     { id: "contrarreloj", type: "speed", icon: "⏱️", label: "Contrarreloj", level: "B2-C1",
@@ -416,7 +416,7 @@
       intro: "Encuentra las parejas: cada incontable con su forma de contarlo.",
       pairs: [
         ["advice", "a piece of advice"], ["furniture", "a chair"], ["news", "a piece of news"], ["bread", "a loaf"],
-        ["luggage", "a suitcase"], ["research", "a study"], ["work", "a job"], ["evidence", "a clue"]
+        ["luggage", "a suitcase"], ["research", "a study"], ["work", "a job"], ["evidence", "a piece of evidence"]
       ] },
 
     { id: "match", type: "match", icon: "🔗", label: "Empareja", level: "B2",

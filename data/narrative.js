@@ -341,7 +341,7 @@
       intro: "Completa la segunda frase para que signifique lo mismo. Usa la palabra dada sin cambiarla, entre dos y cinco palabras.",
       items: [
         { src: "I don't find it strange to work at weekends any more.", key: "USED", pre: "I", post: "at weekends now.", a: ["am used to working", "have got used to working", "have gotten used to working"], show: "'m used to working", why: "be used to + -ing." },
-        { src: "Smoking was a habit of mine, but I stopped.", key: "USED", pre: "I", post: "smoke.", a: ["used to"], show: "used to", why: "Hábito pasado: used to + infinitivo. " },
+        { src: "Smoking was a habit of mine, but I stopped.", key: "USED", pre: "I", post: ", but I don't any more.", a: ["used to smoke"], show: "used to smoke", why: "Hábito pasado: used to + infinitivo." },
         { src: "The film started before we arrived.", key: "ALREADY", pre: "When we arrived, the film", post: "started.", a: ["had already"], show: "had already", why: "Pasado anterior: had already + participio." },
         { src: "I started reading after the children went to bed.", key: "UNTIL", pre: "I didn't start reading", post: "to bed.", a: ["until the children (had )?gone", "until the children went"], show: "until the children had gone", why: "not … until: hasta que no." },
         { src: "Someone stole my bike while I was in the shop.", key: "STOLEN", pre: "My bike", post: "while I was in the shop.", a: ["was stolen"], show: "was stolen", why: "steal – stole – stolen, en pasiva." },
@@ -414,7 +414,7 @@
         { a: ["had"], show: "had" },
         { a: ["while|as"], show: "While" },
         { a: ["sooner"], show: "sooner" },
-        { a: ["used|had|was|needed|went"], show: "used" }
+        { a: ["used|had|needed"], show: "used" }
       ] },
 
     { id: "historia", type: "story", icon: "📖", label: "Historia interactiva", level: "B2-C1",

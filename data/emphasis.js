@@ -94,7 +94,7 @@
       <ul>
         <li>Adelantar el objeto para contrastar (sin inversión): <span class="en"><b>Some of it</b> I understood; <b>the rest</b> I didn't.</span></li>
         <li>Lugar + verbo de movimiento o posición, con inversión de sujeto nominal: <span class="en"><b>Into the room walked</b> the inspector. / <b>At the top of the hill stands</b> an old chapel.</span> Si el sujeto es un pronombre, no se invierte: <span class="en">Into the room <b>he walked</b>.</span></li>
-        <li>Concesión con <b>as / though</b>: <span class="en"><b>Tired as she was</b>, she kept going.</span> = Although she was tired… (no <s>As tired as she was</s> en inglés británico formal).</li>
+        <li>Concesión con <b>as / though</b>: <span class="en"><b>Tired as she was</b>, she kept going.</span> = Although she was tired… (<i>As tired as she was</i> se oye, sobre todo en EE. UU., pero en un examen usa la forma sin as inicial).</li>
       </ul>
       <p>Úsalo con moderación: en conversación suena literario. En un ensayo C1, una o dos inversiones bien puestas bastan.</p>` }
   ],
@@ -133,7 +133,7 @@
       title: "What…, All…, The thing that…",
       items: [
         { q: "___ I need right now is a strong coffee.", o: ["What", "That", "Which", "The what"], c: 0, why: "«Lo que» = what." },
-        { q: "What we need ___ more volunteers.", o: ["is", "are", "be", "it is"], c: 0, why: "Tras una cláusula con what, el verbo suele ir en singular." },
+        { q: "What we need ___ a bigger budget.", o: ["is", "are", "be", "it is"], c: 0, why: "La cláusula con what funciona como sujeto singular: is. (Con un plural detrás, What we need are more volunteers también se oye.)" },
         { q: "___ I want is a quiet weekend. Nothing else.", o: ["All", "Everything", "Only", "Just"], c: 0, why: "All I want is… = lo único que quiero." },
         { q: "What happened ___ the printer caught fire.", o: ["was that", "was what", "it was", "is that it"], c: 0, why: "What happened was (that) + oración." },
         { q: "What she did was ___ the manager.", o: ["call", "called", "calling it", "she called"], c: 0, why: "What X did was (to) + infinitivo." },
@@ -366,7 +366,7 @@
         { src: "You must not open this door for any reason.", key: "ACCOUNT", pre: "On", post: "this door.", a: ["no account (must|should) you open"], show: "no account must you open", why: "On no account + auxiliar + sujeto." },
         { src: "As soon as she arrived, the meeting started.", key: "SOONER", pre: "No", post: "than the meeting started.", a: ["sooner had she arrived"], show: "sooner had she arrived", why: "No sooner had + sujeto + participio + than." },
         { src: "I didn't appreciate my hometown until I left it.", key: "DID", pre: "Not until I left it", post: "my hometown.", a: ["did i (really )?appreciate"], show: "did I appreciate", why: "Not until + oración, y después la inversión: did + sujeto + infinitivo." },
-        { src: "The film was so boring that I fell asleep.", key: "SUCH", pre: "It was", post: "that I fell asleep.", a: ["such a boring film"], show: "such a boring film", why: "such a + adjetivo + sustantivo." },
+        { src: "The film was so boring that I fell asleep.", key: "SUCH", pre: "It was", post: "that I fell asleep.", a: ["such a (boring|dull) (film|one)"], show: "such a boring film", why: "such a + adjetivo + sustantivo." },
         { src: "She didn't complain at any point.", key: "ONCE", pre: "Not", post: ".", a: ["once did she complain"], show: "once did she complain", why: "Not once + did + sujeto + infinitivo." }
       ] },
 

@@ -336,11 +336,11 @@
     { id: "cloze-b2", type: "cloze", icon: "📝", label: "Texto con huecos", level: "B2", exam: "B2 First · Use of English Part 3",
       title: "Learning to cook at thirty",
       intro: "Usa la palabra en mayúsculas para formar una palabra que encaje en cada hueco.",
-      text: "For most of my adult life, my {0} (KNOW) of cooking was limited to boiling pasta. My friends found this {1} (BELIEVE), but I simply had no {2} (INTEREST) in food. Everything changed when I moved in with a flatmate who was an {3} (EXPERIENCE) chef. She was incredibly {4} (PATIENT) with me, even when I burnt things. Her {5} (EXPLAIN) were always clear, and she never made me feel {6} (COMFORT). Within six months I could prepare a {7} (HEALTH) meal for six people.",
+      text: "For most of my adult life, my {0} (KNOW) of cooking was limited to boiling pasta. My friends found this {1} (BELIEVE), but I simply wasn't {2} (INTEREST) in food. Everything changed when I moved in with a flatmate who was an {3} (EXPERIENCE) chef. She was incredibly {4} (PATIENCE) with me, even when I burnt things. Her {5} (EXPLAIN) were always clear, and she never made me feel {6} (COMFORT). Within six months I could prepare a {7} (HEALTH) meal for six people.",
       gaps: [
         { a: ["knowledge"], show: "knowledge" },
         { a: ["unbelievable"], show: "unbelievable" },
-        { a: ["interest"], show: "interest" },
+        { a: ["interested"], show: "interested" },
         { a: ["experienced"], show: "experienced" },
         { a: ["patient"], show: "patient" },
         { a: ["explanations"], show: "explanations" },
@@ -398,7 +398,7 @@
     { id: "cloze-c1", type: "cloze", icon: "📝", label: "Texto con huecos", level: "C1", exam: "C1 Advanced · Use of English Part 3",
       title: "The rise of remote work",
       intro: "Usa la palabra en mayúsculas para formar una palabra que encaje en cada hueco. Algunas necesitan dos cambios.",
-      text: "Few predicted how {0} (DRAMA) the pandemic would reshape the workplace. For many employees, the {1} (FLEXIBLE) of working from home proved {2} (RESIST). Managers, however, initially {3} (ESTIMATE) the challenges: {4} (COMMUNICATE) became harder, and some staff felt {5} (ISOLATE). Critics argue that remote work can be {6} (PRODUCE) for younger workers, who miss out on informal learning. {7} (COST), on the other hand, companies have saved a {8} (CONSIDER) amount on office space.",
+      text: "Few predicted how {0} (DRAMA) the pandemic would reshape the workplace. For many employees, the {1} (FLEXIBLE) of working from home proved {2} (RESIST). Managers, however, initially {3} (ESTIMATE) the challenges: {4} (COMMUNICATE) became harder, and some staff felt {5} (ISOLATE). Critics argue that remote work can be {6} (PRODUCE) for younger workers, who miss out on informal learning. {7} (FINANCE), on the other hand, companies have saved a {8} (CONSIDER) amount on office space.",
       gaps: [
         { a: ["dramatically"], show: "dramatically" },
         { a: ["flexibility"], show: "flexibility" },
@@ -407,7 +407,7 @@
         { a: ["communication"], show: "communication" },
         { a: ["isolated"], show: "isolated" },
         { a: ["counterproductive|counter-productive|unproductive"], show: "counterproductive" },
-        { a: ["cost-?wise|cost wise"], show: "Cost-wise" },
+        { a: ["financially"], show: "Financially" },
         { a: ["considerable"], show: "considerable" }
       ] },
 
@@ -425,8 +425,8 @@
       title: "Reescribe cambiando la categoría",
       intro: "Completa la segunda frase para que signifique lo mismo. Usa la palabra dada sin cambiarla, entre tres y seis palabras.",
       items: [
-        { src: "It's impossible to predict what he'll do.", key: "UNPREDICTABLE", pre: "He is", post: ".", a: ["(completely |totally |utterly )?unpredictable"], show: "unpredictable", why: "impossible to predict → unpredictable." },
-        { src: "She decided quickly, which impressed everyone.", key: "DECISION", pre: "Everyone was impressed", post: "she made.", a: ["by the quick decision", "by how quick the decision", "by the speed of the decision"], show: "by the quick decision", why: "Verbo → sustantivo con adjetivo." },
+        { src: "It's impossible to predict how he will react.", key: "UNPREDICTABLE", pre: "His", post: ".", a: ["reactions are (completely |totally |utterly )?unpredictable"], show: "reactions are unpredictable", why: "impossible to predict → unpredictable; react → reactions (sujeto plural, verbo are)." },
+        { src: "She decided quickly, which impressed everyone.", key: "DECISION", pre: "Everyone was impressed", post: "she made.", a: ["by the (quick|rapid|swift|fast) decision", "by the speed of the decision"], show: "by the quick decision", why: "Verbo → sustantivo con adjetivo." },
         { src: "Nobody expected the team to win.", key: "UNEXPECTED", pre: "The team's", post: ".", a: ["(victory|win) was (completely |totally )?unexpected"], show: "victory was unexpected", why: "win → victory + unexpected." },
         { src: "We didn't succeed in convincing them.", key: "UNSUCCESSFUL", pre: "We", post: "them.", a: ["were unsuccessful in convincing"], show: "were unsuccessful in convincing", why: "not succeed in → be unsuccessful in." }
       ] },

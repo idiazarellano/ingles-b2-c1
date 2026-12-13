@@ -217,7 +217,7 @@
         { q: "Don't blame me ___ the delay.", o: ["for", "of", "about", "to"], c: 0, why: "blame sb for." },
         { q: "He insisted ___ the bill.", o: ["on paying", "to pay", "paying", "in paying"], c: 0, why: "insist on + -ing (no «insistir en» → in)." },
         { q: "My friend offered ___ me to the airport.", o: ["to drive", "driving", "me to drive", "for driving"], c: 0, why: "offer + to." },
-        { q: "The doctor recommended ___ more water.", o: ["drinking", "me to drink", "to drink", "drink"], c: 0, why: "recommend + -ing o recommend that I drink. Nunca recommend me to (salvo en registro muy antiguo)." }
+        { q: "The doctor recommended ___ more water.", o: ["drinking", "me to drink", "to drink", "drink"], c: 0, why: "recommend + -ing o recommend that I (should) drink. Recommend me to drink se oye, pero en inglés cuidado se considera incorrecto." }
       ] },
 
     { id: "verbos-typed", type: "typed", icon: "✏️", label: "Completa", level: "B2",

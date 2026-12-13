@@ -125,7 +125,7 @@
       items: [
         { src: "¿Te ayudo con las bolsas?", a: ["shall i help you( carry)? (with )?the bags\\??", "can i help you (with|carry) the bags", "do you want me to help you (with|carry) the bags"], show: "Shall I help you with the bags?", why: "Oferta: Shall I…? Nunca Do I help you?" },
         { src: "¿Abro la ventana?", a: ["shall i open the window", "do you want me to open the window"], show: "Shall I open the window?", why: "Shall I + infinitivo." },
-        { src: "Vale, pago yo.", a: ["(ok|okay|alright|all right|fine) i will pay( for it| this time)?"], show: "OK, I'll pay.", why: "Decisión en el momento: will." },
+        { src: "Vale, pago yo.", a: ["((ok|okay|alright|all right|fine|right) )?i will (pay( for it| this time)?|get (this|it))"], show: "OK, I'll pay.", why: "Decisión en el momento: will." },
         { src: "Mañana voy al médico (ya tengo cita).", a: ["i am (going to|seeing) the doctor('s)? tomorrow", "tomorrow i am (going to|seeing) the doctor('s)?", "i am going to the doctor 's tomorrow"], show: "I'm seeing the doctor tomorrow.", why: "Cita acordada: present continuous." },
         { src: "¿Quedamos a las ocho?", a: ["shall we meet at (eight|8)( o'clock| pm)?", "shall we say (eight|8)"], show: "Shall we meet at eight?", why: "Sugerencia: Shall we…?" },
         { src: "Te llamo cuando llegue.", a: ["i will (call|phone|ring) you when i (arrive|get there|get here|get home)"], show: "I'll call you when I arrive.", why: "will en la principal, presente tras when." },

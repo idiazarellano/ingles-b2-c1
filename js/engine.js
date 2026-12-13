@@ -356,7 +356,9 @@
         if (open.length < 2) return;
         info.textContent = "Intentos: " + (++moves);
         const [x, y] = open; open = [];
-        if (x.c.id === y.c.id) {
+        // Dos cartas casan si son la misma pareja o si el texto es idéntico al de la pareja (reversos repetidos).
+        const same = x.c.id === y.c.id || (!!x.c.en !== !!y.c.en && ex.pairs[(x.c.en ? x : y).c.id][1] === (x.c.en ? y : x).c.t);
+        if (same) {
           x.b.classList.add("ok"); y.b.classList.add("ok");
           if (++found === ex.pairs.length) done({ score: Math.max(1, ex.pairs.length - Math.max(0, moves - ex.pairs.length * 2)), total: ex.pairs.length, note: moves + " intentos" });
         } else { busy = true; setTimeout(() => { x.b.classList.remove("up"); y.b.classList.remove("up"); busy = false; }, 900); }

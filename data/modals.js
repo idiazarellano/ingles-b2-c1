@@ -186,10 +186,10 @@
       intro: "Traduce al inglés. Cuidado con los calcos.",
       items: [
         { src: "—¿Es suyo? —Puede ser.", a: ["(it )?(could|might|may) be", "maybe", "possibly"], show: "It could be.", why: "Nunca Can be: sujeto + could/might." },
-        { src: "Debe de estar en casa.", a: ["(he|she|they) must be (at )?home", "(he|she|they) must be in"], show: "She must be at home.", why: "«Debe de» (deducción) = must." },
+        { src: "Debe de estar en casa.", a: ["(he|she|they|you) must be (at )?home", "(he|she|they|you) must be in"], show: "She must be at home.", why: "«Debe de» (deducción) = must." },
         { src: "No puede ser verdad.", a: ["(it|that) can not be true", "(it|that) could not be true"], show: "That can't be true.", why: "Imposible: can't, no mustn't." },
         { src: "Debería haberte llamado.", a: ["i should have (called|phoned|rung) you", "i ought to have (called|phoned|rung) you"], show: "I should have called you.", why: "Reproche o arrepentimiento: should have + participio." },
-        { src: "No hace falta que vengas.", a: ["you do not (have|need) to come", "you need not come"], show: "You don't have to come.", why: "No necesario: don't have to / needn't, no mustn't." },
+        { src: "No hace falta que vengas.", a: ["you do not (have|need) to come", "you need not come", "there is no need (for you )?to come"], show: "You don't have to come.", why: "No necesario: don't have to / needn't, no mustn't." },
         { src: "No fui capaz de dormir.", a: ["i (was not able to|could not|did not manage to) sleep"], show: "I wasn't able to sleep.", why: "able to + infinitivo, nunca able of." },
         { src: "Seguro que se le olvidó.", a: ["(he|she|they) must have forgotten( it| about it)?"], show: "She must have forgotten.", why: "Deducción en pasado: must have + participio." }
       ] },
@@ -391,7 +391,7 @@
           o: [
             { t: "You don't have to. Just buy one tomorrow.", ok: true, fb: "Priya sonríe aliviada y promete una tarta de chocolate." },
             { t: "You mustn't. Just buy one tomorrow.", fb: "mustn't prohíbe; querías decir que no hace falta." },
-            { t: "You haven't to. Just buy one tomorrow.", fb: "Forma anticuada; hoy: don't have to." }
+            { t: "You haven't to. Just buy one tomorrow.", fb: "No es inglés estándar (como mucho, haven't got to en registro coloquial). Lo normal: You don't have to." }
           ] }
       ],
       endings: [

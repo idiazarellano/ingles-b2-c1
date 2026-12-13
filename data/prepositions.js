@@ -144,7 +144,7 @@
       intro: "Una sola palabra en cada hueco.",
       items: [
         { pre: "I have no confidence", post: "this plan.", a: ["in"], show: "in", why: "confidence in, no on." },
-        { pre: "There's a mistake", post: "line 40 of the code.", a: ["in|on"], show: "in", why: "Un error dentro del código: in the code. On line 40 también se oye." },
+        { pre: "There's a mistake", post: "line 40 of the code.", a: ["on|in"], show: "on", why: "Con número de línea o de página: on line 40, on page 12 (in también se oye). Pero dentro del código en general: a mistake in the code." },
         { pre: "I'm working", post: "a new project this month.", a: ["on"], show: "on", why: "work on a project." },
         { pre: "She's very proud", post: "her daughter.", a: ["of"], show: "of", why: "proud of." },
         { pre: "Are you afraid", post: "spiders?", a: ["of"], show: "of", why: "afraid of." },
@@ -270,7 +270,7 @@
         { q: "¿Cuál significa «pensar en algo, darle vueltas»?", o: ["What do you think of it?", "I'm thinking about it."], c: 1, why: "think of pide opinión; think about = reflexionar." },
         { q: "¿Cuál quiere decir «dentro de una semana»?", o: ["I'll be away for a week.", "I'll be back in a week."], c: 1, why: "in + periodo = dentro de." },
         { q: "¿En cuál el plazo es como máximo el viernes?", o: ["Send it by Friday.", "Wait until Friday."], c: 0, why: "by = no más tarde de; until = hasta, de forma continua." },
-        { q: "¿Cuál habla de un hábito actual?", o: ["I used to work late.", "I'm used to working late."], c: 1, why: "be used to + -ing: estoy acostumbrado." }
+        { q: "¿Cuál es la natural para un autobús?", o: ["I always read in the bus.", "I always read on the bus."], c: 1, why: "Transporte público o grande (bus, train, plane): on. Coche y taxi: in the car, in a taxi." }
       ] },
 
     { id: "ing", type: "typed", icon: "➕", label: "Completa", level: "C1",
@@ -324,7 +324,7 @@
       intro: "Completa con entre tres y seis palabras, incluida la palabra clave.",
       items: [
         { src: "Marta manages the whole department.", key: "CHARGE", pre: "Marta", post: "the whole department.", a: ["is in charge of", "'s in charge of"], show: "is in charge of", why: "manage → be in charge of." },
-        { src: "Although he was tired, he kept working.", key: "DESPITE", pre: "He kept working", post: "tired.", a: ["despite (being|feeling)( so)?"], show: "despite being", why: "despite + -ing, sin of." },
+        { src: "Although he was tired, he kept working.", key: "DESPITE", pre: "He kept working", post: "tired.", a: ["despite the fact (that )?he was", "despite (him )?being (so |very )?"], show: "despite the fact that he was", why: "despite the fact that + oración (despite being tired también es correcto, pero en el examen quedaría corto). Nunca despite of." },
         { src: "I'm writing to you for my manager.", key: "BEHALF", pre: "I'm writing to you", post: "manager.", a: ["on behalf of my"], show: "on behalf of my", why: "on behalf of = en nombre de." },
         { src: "Working late doesn't bother me any more.", key: "USED", pre: "I", post: "late.", a: ["(have got|have become|am|got) used to working", "'m used to working"], show: "am used to working", why: "be / get used to + -ing." }
       ] },

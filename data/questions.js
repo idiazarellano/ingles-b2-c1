@@ -222,7 +222,7 @@
         { src: "Why did they cancel the trip?", pre: "I wonder why", post: ".", a: ["they cancelled the trip", "they canceled the trip"], show: "they cancelled the trip", why: "Fuera did: el verbo pasa a pasado." },
         { src: "Is the museum open on Mondays?", pre: "Do you know", post: "?", a: ["(if|whether) the museum is open on mondays", "(if|whether) the museum 's open on mondays"], show: "if the museum is open on Mondays", why: "Pregunta de sí / no: if o whether." },
         { src: "What have I written?", pre: "Let me show you what", post: ".", a: ["i have written", "i 've written"], show: "I have written", why: "Error real del informe: what have I written → what I have written." },
-        { src: "How are the mountains in Pakistan?", pre: "I'd love to see what", post: ".", a: ["the mountains in pakistan look like", "the mountains look like"], show: "the mountains in Pakistan look like", why: "Para el aspecto: what … look like, en orden de afirmación." }
+        { src: "How are the mountains in Scotland?", pre: "I'd love to see what", post: ".", a: ["the mountains in scotland look like", "the mountains look like"], show: "the mountains in Scotland look like", why: "Para el aspecto: what … look like, en orden de afirmación." }
       ] },
 
     { id: "tags-mcq", type: "mcq", icon: "🏷️", label: "Elige", level: "B2",

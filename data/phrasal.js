@@ -198,7 +198,7 @@
         { q: "Sorry to interrupt. Please carry ___ .", o: ["on", "out", "over", "off"], c: 0, why: "carry on = seguir." },
         { q: "Let me think it ___ before I decide.", o: ["over", "out", "through", "up"], c: 0, why: "think over = pensárselo." },
         { q: "Can you read ___ my essay and check for mistakes?", o: ["through", "over", "out", "up"], c: 0, why: "read through = leer de principio a fin. Look over también vale, pero no read over aquí." },
-        { q: "We set ___ at dawn to avoid the traffic.", o: ["off", "up", "out", "on"], c: 0, why: "set off = salir de viaje. Set out también existe, pero off es lo habitual." },
+        { q: "We set ___ at dawn to avoid the traffic.", o: ["off", "up", "down", "in"], c: 0, why: "set off = salir de viaje (set out también vale). Set up = montar; set in = instalarse (el mal tiempo)." },
         { q: "Dinosaurs died ___ millions of years ago.", o: ["out", "off", "down", "up"], c: 0, why: "die out = extinguirse." }
       ] },
 
