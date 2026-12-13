@@ -16,35 +16,35 @@ Estado: ✅ hecha · 🔨 en curso · ⏳ pendiente
 ## Tanda 2: la palabra
 | # | id | Unidad | Bloque | Informe | Libros | Estado |
 |---|---|---|---|---|---|---|
-| 5 | prepositions | Preposiciones dependientes | Palabra | 5 | EGU 128-136; Common Mistakes | ⏳ |
-| 6 | determiners | Artículos, determinantes y concordancia | Palabra | 6 | EGU 68-91 | ⏳ |
-| 7 | falsefriends | Falsos amigos y palabras confundidas | Palabra | 7 | Common Mistakes; Vocabulary in Use | ⏳ |
-| 8 | phrasal | Phrasal verbs esenciales | Palabra | 3 | Phrasal Verbs in Use B2/C1 | ⏳ |
+| 5 | prepositions | Preposiciones dependientes | Palabra | 5 | EGU 128-136; Common Mistakes | ✅ |
+| 6 | determiners | Artículos, determinantes y concordancia | Palabra | 6 | EGU 68-91 | ✅ |
+| 7 | falsefriends | Falsos amigos y palabras confundidas | Palabra | 7 | Common Mistakes; Vocabulary in Use | ✅ |
+| 8 | phrasal | Phrasal verbs esenciales | Palabra | 3 | Phrasal Verbs in Use B2/C1 | ✅ |
 
 ## Tanda 3: pronunciación y fluidez
 | # | id | Unidad | Bloque | Informe | Libros | Estado |
 |---|---|---|---|---|---|---|
-| 9 | vowels | Vocales: /æ ʌ ɑː/, /ɪ iː/, /ʊ uː/ | Pronunciación | 8, 8b | Pronunciation in Use B2 | ⏳ |
-| 10 | consonants | Consonantes: /z/ final, /ð/, finales, -ing, -ed | Pronunciación | 8, 8b | Pronunciation in Use B2/C1 | ⏳ |
-| 11 | fluency | Fluidez: alternativas a okay, parafrasear, ganar tiempo | Pronunciación | 9 | Passages 2; Successful Writing | ⏳ |
+| 9 | vowels | Vocales: /æ ʌ ɑː/, /ɪ iː/, /ʊ uː/ | Pronunciación | 8, 8b | Pronunciation in Use B2 | ✅ |
+| 10 | consonants | Consonantes: /z/ final, /ð/, finales, -ing, -ed | Pronunciación | 8, 8b | Pronunciation in Use B2/C1 | ✅ |
+| 11 | fluency | Fluidez: alternativas a okay, parafrasear, ganar tiempo | Pronunciación | 9 | Passages 2; Successful Writing | ✅ |
 
 ## Tanda 4: el resto de los verbos
 | # | id | Unidad | Bloque | Informe | Libros | Estado |
 |---|---|---|---|---|---|---|
-| 12 | narrative | Tiempos narrativos y verbos irregulares | Verbos | 4 | EGU 5-6, 15-16 | ⏳ |
-| 13 | future | Futuros | Verbos | — | EGU 19-25; AGU 13-17 | ⏳ |
-| 14 | modals | Modales: deducción, obligación, modal perfects | Verbos | — | EGU 26-37; AGU 18-28 | ⏳ |
-| 15 | passive | Pasiva y causativa (have sth done) | Verbos | 4 | EGU 42-46; AGU 41-44 | ⏳ |
-| 16 | reported | Estilo indirecto | Verbos | 1 | EGU 47-48; AGU 46-48 | ⏳ |
+| 12 | narrative | Tiempos narrativos y verbos irregulares | Verbos | 4 | EGU 5-6, 15-16 | ✅ |
+| 13 | future | Futuros | Verbos | — | EGU 19-25; AGU 13-17 | ✅ |
+| 14 | modals | Modales: deducción, obligación, modal perfects | Verbos | — | EGU 26-37; AGU 18-28 | ✅ |
+| 15 | passive | Pasiva y causativa (have sth done) | Verbos | 4 | EGU 42-46; AGU 41-44 | ✅ |
+| 16 | reported | Estilo indirecto | Verbos | 1 | EGU 47-48; AGU 46-48 | ✅ |
 
 ## Tanda 5: oración compleja y léxico C1
 | # | id | Unidad | Bloque | Informe | Libros | Estado |
 |---|---|---|---|---|---|---|
-| 17 | relatives | Oraciones de relativo | Oración | — | EGU 92-97; AGU 63-67 | ⏳ |
-| 18 | emphasis | Énfasis: cleft sentences e inversión | Oración | — | AGU 99-100; Destination C1 | ⏳ |
-| 19 | linkers | Conectores y cohesión | Oración | — | AGU 87-95; Successful Writing | ⏳ |
-| 20 | collocations | Colocaciones e idioms | Palabra | — | Collocations / Idioms in Use | ⏳ |
-| 21 | wordform | Formación de palabras (Use of English Part 3) | Palabra | — | Destination B2/C1 | ⏳ |
+| 17 | relatives | Oraciones de relativo | Oración | — | EGU 92-97; AGU 63-67 | ✅ |
+| 18 | emphasis | Énfasis: cleft sentences e inversión | Oración | — | AGU 99-100; Destination C1 | ✅ |
+| 19 | linkers | Conectores y cohesión | Oración | — | AGU 87-95; Successful Writing | ✅ |
+| 20 | collocations | Colocaciones e idioms | Palabra | — | Collocations / Idioms in Use | ✅ |
+| 21 | wordform | Formación de palabras (Use of English Part 3) | Palabra | — | Destination B2/C1 | ✅ |
 
 ## Cambios en el motor
 - Biblioteca agrupada por bloque (Verbos, Oración, Palabra, Pronunciación).

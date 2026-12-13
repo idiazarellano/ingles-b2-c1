@@ -23,7 +23,7 @@ window.UNITS.forEach(function (u) {
 // Referencias: toda etapa, juego, misión o simulacro apunta a algo que existe
 const exIds = new Set(u.exercises.map(e => e.id)), thIds = new Set((u.theory || []).map(x => x.id));
 t(exIds.size === u.exercises.length, `${u.id}: ids de ejercicio repetidos`);
-const steps = [].concat(...(u.stages || []).map(s => s.steps), ...(u.missions || []).map(m => m.steps), u.mock ? u.mock.steps : []);
+const steps = [].concat(...(u.path || []).map(s => s.steps), ...(u.missions || []).map(m => m.steps), u.mock ? u.mock.steps : []);
 steps.forEach(st => t(!st.ex || exIds.has(st.ex), `${u.id}: falta el ejercicio ${st.ex}`));
 steps.forEach(st => t(!st.t || thIds.has(st.t), `${u.id}: falta la teoría ${st.t}`));
 (u.games || []).forEach(g => t(exIds.has(g), `${u.id}: falta el juego ${g}`));
