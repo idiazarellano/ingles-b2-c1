@@ -83,7 +83,7 @@
         <tr><td><span class="en">albeit</span> <button class="spk" data-say="albeit">🔊</button></td><td>/ɔːlˈbiːɪt/</td><td>Tres sílabas: <i>all-bee-it</i>.</td></tr>
       </table>
       <p>Escucha la pausa: <span class="en">However, I think it's too expensive.</span> <button class="spk" data-say="However, I think it's too expensive.">🔊</button> / <span class="en">It's useful. Nevertheless, it's expensive.</span> <button class="spk" data-say="It's useful. Nevertheless, it's expensive.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "referencia", level: "C1", title: "Cohesión: this, the latter, such, one, do so", html: `
       <p>Un texto C1 no repite sustantivos: los recoge con palabras de referencia.</p>
       <ul>

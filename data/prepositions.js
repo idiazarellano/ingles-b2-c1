@@ -81,7 +81,7 @@
       </table>
       <p>Excepción: al final de la frase recuperan la forma fuerte. <span class="en">What are you looking <b>at</b>?</span> <button class="spk" data-say="What are you looking at?">🔊</button> /æt/. <span class="en">Who is it <b>for</b>?</span> <button class="spk" data-say="Who is it for?">🔊</button> /fɔː/.</p>
       <p>Ojo con <span class="en">through</span> <button class="spk" data-say="through">🔊</button> /θruː/ y <span class="en">towards</span> <button class="spk" data-say="towards">🔊</button> /təˈwɔːdz/.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "ing", level: "C1", title: "Preposición + -ing", html: `
       <p>Tras cualquier preposición, el verbo va en <b>-ing</b>, nunca en infinitivo. El español dice «capaz de hacer», «antes de salir», y el calco sale solo.</p>
       <ul>
@@ -446,7 +446,7 @@
         "Qué se te da bien y qué te cuesta."
       ],
       words: [70, 110],
-      model: "I work from home three days a week and at the office on Tuesdays and Thursdays. I usually start at half past eight. At the moment I'm working on a translation for a software company, and I'm in charge of the glossary. I'm quite good at spotting mistakes in the code, but I'm not very keen on long meetings. My productivity depends on having a clear plan, which is something I'm still working on." },
+      model: "I work from home three days a week and at the office on Tuesdays and Thursdays. I usually start at half past eight. At the moment I'm working on a report for a software company, and I'm in charge of the budget. I'm quite good at spotting mistakes in the code, but I'm not very keen on long meetings. My productivity depends on having a clear plan, which is something I'm still working on." },
 
     { id: "redacta-correo", type: "write", icon: "📧", label: "Redacción", level: "C1", exam: "C1 Advanced · Writing Part 2 (carta o correo)",
       title: "Correo formal de reclamación",
@@ -486,9 +486,9 @@
   missions: [
     { id: "londres", icon: "🏢", title: "Primer día en Londres", desc: "Cinco decisiones para no tropezar con las preposiciones en tu nuevo trabajo.",
       steps: [{ ex: "historia" }] },
-    { id: "revisor", icon: "🔍", title: "El revisor de preposiciones", desc: "Una agencia te contrata para pulir los textos de un traductor novato.",
+    { id: "revisor", icon: "🔍", title: "El revisor de preposiciones", desc: "Una agencia te contrata para pulir los textos de un redactor novato.",
       steps: [
-        { say: "Bienvenido a la <b>agencia</b>. Nuestro traductor calca las preposiciones del español. Primero, calienta con las parejas." },
+        { say: "Bienvenido a la <b>agencia</b>. Nuestro redactor calca las preposiciones del español. Primero, calienta con las parejas." },
         { ex: "dep-match" },
         { say: "Ahora sus textos. Cada frase tiene un fallo." },
         { ex: "detective" },
@@ -496,7 +496,7 @@
         { ex: "calcos" },
         { say: "Última prueba: sesenta segundos contra el reloj." },
         { ex: "contrarreloj" },
-        { say: "Textos impecables. El traductor novato te pide la lista de preposiciones." }
+        { say: "Textos impecables. El redactor novato te pide la lista de preposiciones." }
       ] }
   ],
 

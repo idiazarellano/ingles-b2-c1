@@ -87,7 +87,7 @@
       </table>
       <p>El sustantivo derivado lleva el acento al revés, en la primera sílaba: <span class="en">to break DOWN</span> <button class="spk" data-say="My car broke down.">🔊</button> frente a <span class="en">a BREAKdown</span> <button class="spk" data-say="a breakdown">🔊</button>; <span class="en">to set UP</span> frente a <span class="en">a SETup</span> <button class="spk" data-say="the setup">🔊</button>.</p>
       <p>Y la /θ/ de <span class="en">through</span> <button class="spk" data-say="We got through it.">🔊</button>: lengua entre los dientes, no /t/ ni /s/.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "opacos", level: "C1", title: "C1: los menos transparentes", html: `
       <table class="grid">
         <tr><th>Phrasal verb</th><th>Significado</th><th>Ejemplo</th></tr>

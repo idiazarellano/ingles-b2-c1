@@ -94,7 +94,7 @@
         <tr><td><span class="en">by heart</span> <button class="spk" data-say="I learnt it by heart.">🔊</button></td><td>/baɪ ˈhɑːt/</td><td>/ɑː/ larga y abierta; la r no se pronuncia.</td></tr>
       </table>
       <p>En los <b>compuestos sustantivo + sustantivo</b>, el acento cae en el primero: <span class="en">a <b>TRAF</b>fic jam</span> <button class="spk" data-say="a traffic jam">🔊</button>, <span class="en">a <b>CAR</b> park</span> <button class="spk" data-say="a car park">🔊</button>, <span class="en">a <b>HEAD</b>ache</span> <button class="spk" data-say="a headache">🔊</button> (con /k/ final clara, no <i>head cake</i>). En adjetivo + sustantivo, el acento va en el sustantivo: <span class="en">heavy <b>RAIN</b></span> <button class="spk" data-say="heavy rain">🔊</button>.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "adverbios", level: "C1", title: "Adverbio + adjetivo: highly unlikely, deeply concerned", html: `
       <p>En C1 se espera precisión en la intensidad. <i>Very</i> es correcto, pero los nativos prefieren adverbios específicos:</p>
       <table class="grid">
@@ -174,7 +174,7 @@
         { src: "¿Puedo hacerte una pregunta?", a: ["(can|could|may) i ask you a question"], show: "Can I ask you a question?", why: "hacer una pregunta → ask a question. Nunca make a question." },
         { src: "Hicimos muchas fotos en el viaje.", a: ["we took (a lot of|lots of|many|loads of) (photos|pictures|photographs) (on|during) the trip"], show: "We took a lot of photos on the trip.", why: "hacer fotos → take photos." },
         { src: "Tienes que prestar atención.", a: ["you (have to|must|need to) pay attention"], show: "You have to pay attention.", why: "prestar atención → pay attention." },
-        { src: "Mañana doy una charla sobre traducción.", a: ["(i am giving|i will give|i am going to give|i give) a (talk|presentation|lecture) (on|about) translation tomorrow", "tomorrow i (am giving|will give|am going to give) a (talk|presentation|lecture) (on|about) translation"], show: "I'm giving a talk on translation tomorrow.", why: "dar una charla → give a talk." },
+        { src: "Mañana doy una charla sobre nutrición.", a: ["(i am giving|i will give|i am going to give|i give) a (talk|presentation|lecture) (on|about) nutrition tomorrow", "tomorrow i (am giving|will give|am going to give) a (talk|presentation|lecture) (on|about) nutrition"], show: "I'm giving a talk on nutrition tomorrow.", why: "dar una charla → give a talk." },
         { src: "Todavía no hemos tomado una decisión.", a: ["we have not (made|taken|reached) a decision yet", "we have not yet (made|taken|reached) a decision"], show: "We haven't made a decision yet.", why: "make a decision (take a decision también es correcto en británico)." },
         { src: "Cometí un error enorme.", a: ["i made (a|an) (huge|big|enormous|massive|terrible|serious) mistake"], show: "I made a huge mistake.", why: "cometer un error → make a mistake. commit va con crime." },
         { src: "Vamos a llevar a cabo un experimento.", a: ["we are going to (carry out|conduct|do|run) an experiment", "we will (carry out|conduct|do|run) an experiment", "let us (carry out|conduct|do|run) an experiment", "we are (carrying out|conducting|doing|running) an experiment"], show: "We're going to carry out an experiment.", why: "llevar a cabo → carry out (no carry a secas)." },
@@ -511,7 +511,7 @@
         "Explica cómo acabó y qué aprendiste."
       ],
       words: [80, 130],
-      model: "Two years ago I made a decision that everyone thought was a serious mistake: I left a stable job to go freelance. At first I was bitterly disappointed; work was scarce and I had bitten off more than I could chew with a huge translation project. However, I paid close attention to what clients needed, took a few risks and slowly built a reputation. There were plenty of ups and downs, but leaving that job turned out to be a blessing in disguise. Sooner or later, I would have had to take the leap anyway." },
+      model: "Two years ago I made a decision that everyone thought was a serious mistake: I left a stable job to go freelance. At first I was bitterly disappointed; work was scarce and I had bitten off more than I could chew with a huge design project. However, I paid close attention to what clients needed, took a few risks and slowly built a reputation. There were plenty of ups and downs, but leaving that job turned out to be a blessing in disguise. Sooner or later, I would have had to take the leap anyway." },
 
     { id: "redacta", type: "write", icon: "📧", label: "Redacción", level: "B2", exam: "B2 First · Writing Part 2 (artículo)",
       title: "¿Clases online o presenciales?",
@@ -550,9 +550,9 @@
   missions: [
     { id: "londres", icon: "💼", title: "Tu primera reunión en Londres", desc: "Cinco decisiones para presentar un proyecto sin calcos.",
       steps: [{ ex: "historia" }] },
-    { id: "anticalcos", icon: "🧹", title: "Brigada anticalcos", desc: "Una editorial te contrata para limpiar los textos de un traductor novato.",
+    { id: "anticalcos", icon: "🧹", title: "Brigada anticalcos", desc: "Una editorial te contrata para limpiar los textos de un redactor novato.",
       steps: [
-        { say: "Bienvenido a la <b>brigada</b>. Nuestro traductor piensa en español y escribe en inglés. Primero, calienta: une cada verbo con su sustantivo." },
+        { say: "Bienvenido a la <b>brigada</b>. Nuestro redactor piensa en español y escribe en inglés. Primero, calienta: une cada verbo con su sustantivo." },
         { ex: "verbos-match" },
         { say: "Ahora los textos. Cada frase tiene un calco. Encuéntralo." },
         { ex: "detective" },
@@ -560,7 +560,7 @@
         { ex: "calcos" },
         { say: "Última prueba: sesenta segundos contra el reloj." },
         { ex: "contrarreloj" },
-        { say: "Texto impecable. El traductor novato te pide su lista de collocations." }
+        { say: "Texto impecable. El redactor novato te pide su lista de collocations." }
       ] }
   ],
 

@@ -91,7 +91,7 @@
         <li><span class="en">MIND you,</span> <button class="spk" data-say="Mind you, it was cheap.">🔊</button></li>
         <li><span class="en">what I MEAN is…</span> <button class="spk" data-say="What I mean is, it depends.">🔊</button></li>
       </ul>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "marcadores", level: "C1", title: "Marcadores de discurso de C1", html: `
       <ul>
         <li><span class="en"><b>Mind you</b>,</span> = aunque, eso sí (añade un matiz que contradice un poco): <span class="en">The hotel was tiny. Mind you, it was very cheap.</span></li>

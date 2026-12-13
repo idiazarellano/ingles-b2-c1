@@ -93,7 +93,7 @@
         <tr><td><span class="en">Have you ever…?</span> <button class="spk" data-say="Have you ever been to Scotland?">🔊</button></td><td>/əv ju/</td><td><i>have</i> auxiliar se reduce a /həv/ o /əv/.</td></tr>
         <tr><td><span class="en">I haven't</span> <button class="spk" data-say="I haven't seen it.">🔊</button></td><td>/ˈhævnt/</td><td>En negativa, <i>have</i> recupera su vocal fuerte.</td></tr>
       </table>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "clausulas", level: "C1", title: "Present perfect tras when, after, until", html: `
       <p>Tras conectores temporales con valor futuro, el present perfect subraya que una acción habrá terminado antes de la otra:</p>
       <ul>
@@ -434,11 +434,11 @@
             { t: "I live here since March.", fb: "Fiona entiende, pero el presente no sirve para «llevo»." },
             { t: "I'm living here for March.", fb: "Fiona frunce el ceño: ¿durante marzo? since + punto de inicio." }
           ] },
-        { text: "Te pregunta por tu trabajo. Llevas meses con un proyecto de traducción:",
+        { text: "Te pregunta por tu trabajo. Llevas meses con un proyecto enorme:",
           o: [
-            { t: "I've been working on a huge translation project.", ok: true, fb: "«That sounds intense!»" },
-            { t: "I have work in a huge translation project.", fb: "Falta el participio (worked) y la preposición es on." },
-            { t: "I have worked in a huge translation project since months.", fb: "Tres problemas: in → on, since → for, y en marcha pide continuous." }
+            { t: "I've been working on a huge new project.", ok: true, fb: "«That sounds intense!»" },
+            { t: "I have work in a huge new project.", fb: "Falta el participio (worked) y la preposición es on." },
+            { t: "I have worked in a huge new project since months.", fb: "Tres problemas: in → on, since → for, y en marcha pide continuous." }
           ] },
         { text: "Fiona cuenta que su perro, Haggis, ya no está. Tú dices con tacto:",
           o: [
@@ -494,7 +494,7 @@
         "Ningún have + pasado (have took ✗) ni didn't + pasado.",
         "Tono informal: contracciones y preguntas al lector."
       ],
-      model: "Hi Jack,\n\nSorry it's taken me so long to reply. It's been ages since we last spoke, and a lot has happened since then!\n\nI've moved to Valencia and I've started a new job at a translation agency. I've been working on a huge project for a video game company for the last six months, which has been exhausting but fun. I've also taken up running, believe it or not.\n\nLast summer my partner and I went to Scotland for two weeks. We hiked across Skye and it didn't rain once, which I'm told is a miracle.\n\nHave you ever been to Valencia? You should come in spring, when the weather's perfect.\n\nWrite soon,\nPablo",
+      model: "Hi Jack,\n\nSorry it's taken me so long to reply. It's been ages since we last spoke, and a lot has happened since then!\n\nI've moved to Valencia and I've started a new job at a design studio. I've been working on a huge project for a video game company for the last six months, which has been exhausting but fun. I've also taken up running, believe it or not.\n\nLast summer my partner and I went to Scotland for two weeks. We hiked across Skye and it didn't rain once, which I'm told is a miracle.\n\nHave you ever been to Valencia? You should come in spring, when the weather's perfect.\n\nWrite soon,\nPablo",
       next: "reescribe el correo para un antiguo profesor, en registro más formal." }
   ],
 
@@ -516,7 +516,7 @@
   missions: [
     { id: "edimburgo", icon: "🏴", title: "Reencuentro en Edimburgo", desc: "Cinco decisiones para ponerte al día con una vieja amiga.",
       steps: [{ ex: "historia" }] },
-    { id: "taller", icon: "🔧", title: "El taller de participios", desc: "Un corrector de textos te contrata para limpiar los informes de un becario.",
+    { id: "taller", icon: "🔧", title: "El taller de participios", desc: "Una oficina te contrata para repasar los informes de un becario.",
       steps: [
         { say: "Bienvenido al <b>taller</b>. Nuestro becario escribe deprisa y confunde pasados y participios. Primero, calienta: une cada verbo con su participio." },
         { ex: "participios-match" },

@@ -90,7 +90,7 @@
       </table>
       <p>Muchos verbos introductorios llevan el acento en la segunda sílaba; el español tiende a adelantarlo:</p>
       <p><span class="en">suggest</span> <button class="spk" data-say="suggest">🔊</button> /səˈdʒest/ (sin /g/ fuerte), <span class="en">admit</span> <button class="spk" data-say="admit">🔊</button>, <span class="en">deny</span> <button class="spk" data-say="deny">🔊</button> /dɪˈnaɪ/, <span class="en">refuse</span> <button class="spk" data-say="refuse">🔊</button> /rɪˈfjuːz/, <span class="en">accuse</span> <button class="spk" data-say="accuse">🔊</button>, <span class="en">insist</span> <button class="spk" data-say="insist">🔊</button>, <span class="en">apologise</span> <button class="spk" data-say="apologise">🔊</button> /əˈpɒlədʒaɪz/.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "formal", level: "C1", title: "Verbos de registro formal: claim, assert, acknowledge", html: `
       <p>En ensayos, informes y prensa, el verbo introductorio muestra tu postura ante lo que se cuenta:</p>
       <ul>

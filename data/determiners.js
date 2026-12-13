@@ -97,7 +97,7 @@
         <tr><td><span class="en">people are</span> <button class="spk" data-say="People are friendly here.">🔊</button></td><td>Une la /l/ con <i>are</i>: «peopl-are».</td></tr>
         <tr><td><span class="en">clothes</span> <button class="spk" data-say="My clothes are wet.">🔊</button></td><td>/kləʊðz/, casi /kləʊz/. No /klaʊdz/ (clouds).</td></tr>
       </table>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "instituciones", level: "C1", title: "go to hospital, at university: el artículo que desaparece", html: `
       <p>Con instituciones, si vamos por su <b>función</b> (curarnos, estudiar, rezar, cumplir condena) no hay artículo. Si vamos al <b>edificio</b> por otro motivo, sí.</p>
       <ul>
@@ -204,7 +204,7 @@
         { q: "I worked ___ day yesterday and I'm exhausted.", o: ["all", "every", "each", "whole"], c: 0, why: "all day = todo el día; every day = cada día." },
         { q: "My parents ___ live in Madrid.", o: ["both", "either", "neither", "each"], c: 0, why: "both = los dos, delante del verbo principal." },
         { q: "I can meet on Monday or Tuesday. ___ day is fine.", o: ["Either", "Both", "Neither", "All"], c: 0, why: "Either + singular = cualquiera de los dos." },
-        { q: "___ of my sisters speaks German, so we hired a translator.", o: ["Neither", "Either", "Both", "None"], c: 0, why: "Ninguna de las dos: neither (none es para tres o más)." },
+        { q: "___ of my sisters speaks German, so we asked a neighbour to help.", o: ["Neither", "Either", "Both", "None"], c: 0, why: "Ninguna de las dos: neither (none es para tres o más)." },
         { q: "I don't like ___ of them.", o: ["either", "neither", "both", "none"], c: 0, why: "Con verbo negativo, either. I like neither of them también vale." },
         { q: "The teacher spoke to ___ student individually.", o: ["each", "all", "both", "every of"], c: 0, why: "each: uno a uno. Nunca every of (sería every one of)." }
       ] },

@@ -27,7 +27,7 @@
         <tr><td>/ɪ/ ↔ /iː/ <span class="en">ship, sheep</span> <button class="spk" data-say="ship. sheep.">🔊</button></td><td>las mezclas en los dos sentidos</td><td>10 % cada una</td><td><span class="en">it's, this, weekends, she's</span></td></tr>
       </table>
       <p>Las vocales son tu principal problema de pronunciación, por delante de las consonantes. Lo bueno: la «r», la b/v, la «j» y la /θ/ ya están superadas, así que el trabajo está muy concentrado.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento. Repite cada palabra en voz alta después de oírla.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real. Repite cada palabra en voz alta después de oírla.</p>` },
 
     { id: "familia-a", level: "B2", ipa: false, title: "La familia de la «a»: /æ/, /ʌ/, /ɑː/", html: `
       <p>Tu «a» española cae justo en medio de las tres, por eso un nativo no sabe cuál has querido decir. En una clase, <span class="en">dark chocolate</span> se entendió como <span class="en">dog</span>.</p>

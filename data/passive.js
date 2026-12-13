@@ -95,7 +95,7 @@
         <tr><td><span class="en">It was painted.</span> <button class="spk" data-say="It was painted.">🔊</button></td><td>/ˈpeɪntɪd/</td><td>Solo tras /t/ y /d/ se añade sílaba.</td></tr>
       </table>
       <p>Compara: <span class="en">They clean it.</span> <button class="spk" data-say="They clean it.">🔊</button> / <span class="en">They cleaned it.</span> <button class="spk" data-say="They cleaned it.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "infger", level: "C1", title: "Pasiva con -ing e infinitivo; need + -ing", html: `
       <ul>
         <li>Tras verbos que piden -ing: <span class="en">I hate <b>being told</b> what to do.</span> <span class="en">She avoided <b>being seen</b>.</span></li>

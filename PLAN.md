@@ -62,8 +62,23 @@ Estado: ✅ hecha · 🔨 en curso · ⏳ pendiente
 - Una unidad nueva se añade con su `<script>` en `index.html` y una línea en el capítulo que le toque; si falta en el temario, aparece en «Otras unidades» y la prueba avisa.
 - El motor calcula el progreso solo con los ejercicios de las etapas; juegos, misiones y simulacro cuentan aparte.
 
+## Audio grabado
+- `tools/make_audio.py` graba con Kokoro (en local; voz británica `bf_emma` y americana `af_heart`, que se eligen con el botón UK / US de la cabecera) todos los textos que la web pronuncia y deja un MP3 por texto en `audio/` y el índice en `data/audio.js`. Se ejecuta con `C:\Users\ignac\Tools\kokoro\Scripts\python.exe tools\make_audio.py` y solo graba lo que falta.
+- Después de añadir o cambiar una unidad hay que volver a ejecutarlo; la prueba avisa de los textos sin grabar. Un texto sin grabación suena con la voz del navegador.
+
+## Errores habituales
+- `data/errores.js`: las frases, palabras y pares de pronunciación del informe, sin gramática nueva. Va en `extra` de `data/curriculum.js`: fuera de la ruta, sin peso en el progreso general y con acceso propio en la portada.
+
+## Reto de redacción
+- Vista `#/reto` (en «Juegos»): sortea tema, estilo, palabras y dos estructuras de `data/challenge.js`. Las palabras se detectan en el texto; las estructuras se marcan a mano.
+- Cada palabra y estructura lleva la unidad donde se estudia. Al añadir una unidad con vocabulario, conviene sumar aquí sus palabras.
+
+## Columna lateral
+- La página de unidad muestra a la izquierda las unidades del capítulo y las etapas de la actual, con enlace de vuelta a la ruta. En pantallas estrechas se pliega arriba.
+
 ## Reglas para cada unidad
 - Ejercicios originales; los libros solo fijan el temario.
 - Explicaciones en español, ejemplos en inglés británico, con los calcos del español en primer plano.
 - Ejemplos de error sacados del informe cuando existan (sin datos personales).
+- Contextos neutros: nada de traducción ni de otras alusiones a la profesión del usuario.
 - Niveles B2 y C1 separados en etapas; al menos un ejercicio con formato de examen.

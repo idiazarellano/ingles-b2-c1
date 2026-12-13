@@ -128,7 +128,7 @@
         <li><b>-ness, -ment, -ful, -less, -ly, -able</b>: no mueven el acento. <span class="en">HAPpiness</span>, <span class="en">deVELopment</span> <button class="spk" data-say="development">🔊</button>, <span class="en">COMfortable</span> <button class="spk" data-say="comfortable">🔊</button>.</li>
         <li>Ojo con estas: <span class="en">apPEARance</span> <button class="spk" data-say="appearance">🔊</button>, <span class="en">FEMinine</span> <button class="spk" data-say="feminine">🔊</button>, <span class="en">reSPONsible</span> <button class="spk" data-say="responsible">🔊</button>.</li>
       </ul>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "avanzado", level: "C1", title: "C1: derivaciones menos frecuentes", html: `
       <ul>
         <li><b>-proof</b> = resistente a: <span class="en">waterproof, soundproof, childproof, foolproof</span> (infalible).</li>

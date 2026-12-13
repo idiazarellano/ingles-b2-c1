@@ -76,7 +76,7 @@
         <tr><td><span class="en">used to</span> <button class="spk" data-say="I used to live there.">🔊</button></td><td>/ˈjuːstə/</td><td>Con /s/ sorda y una sola /t/, distinto de <span class="en">I used it</span> <button class="spk" data-say="I used it.">🔊</button> /juːzd/.</td></tr>
       </table>
       <p>Las familias se oyen: <span class="en">sing, sang, sung</span> <button class="spk" data-say="sing, sang, sung">🔊</button> · <span class="en">bring, brought, brought</span> <button class="spk" data-say="bring, brought, brought">🔊</button> (sin /g/ ni /h/: /brɔːt/) · <span class="en">keep, kept</span> <button class="spk" data-say="keep, kept">🔊</button> · <span class="en">read, read</span> <button class="spk" data-say="I read it yesterday.">🔊</button> (pasado /red/) · <span class="en">wore, tore</span> <button class="spk" data-say="wear, wore, worn">🔊</button>.</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "futpasado", level: "C1", title: "El futuro visto desde el pasado", html: `
       <ul>
         <li><b>was going to</b>: plan o predicción que a menudo no se cumplió. <span class="en">I <b>was going to</b> call you, but my phone died.</span></li>
@@ -92,7 +92,8 @@
         <li><span class="en"><b>Scarcely had</b> the film begun <b>when</b> the power went off.</span></li>
         <li><span class="en"><b>Never had</b> I seen such a crowd.</span> / <span class="en"><b>Only then did</b> I realise my mistake.</span> / <span class="en"><b>Not until</b> later <b>did</b> she tell me.</span></li>
       </ul>
-      <p>Con past simple aparece <i>did</i>: <span class="en">Only later <b>did</b> I understand</span>, no <s>only later I understood</s> en esta estructura.</p>` },
+      <p>Con past simple aparece <i>did</i>: <span class="en">Only later <b>did</b> I understand</span>, no <s>only later I understood</s> en esta estructura.</p>
+      <p class="muted">Aquí la inversión solo sirve para el clímax de una historia. El mecanismo completo (<span class="en">Rarely, Little, Under no circumstances, Not only…</span>) se estudia en «Emphasis: cleft sentences &amp; inversion», en el capítulo 6, donde <span class="en">hardly</span> y <span class="en">no sooner</span> vuelven a salir como repaso.</p>` },
     { id: "estilo", level: "C1", title: "Contar bien: variedad de tiempos", html: `
       <p>Una buena narración combina los cuatro tiempos y los conectores. Fíjate:</p>
       <p class="en">It <b>was getting</b> dark and we <b>had been walking</b> for six hours. We <b>were about to</b> turn back when Ana <b>spotted</b> a light. Someone <b>had left</b> a lamp in the window of the old hut. <b>No sooner had</b> we knocked <b>than</b> the door <b>opened</b>.</p>

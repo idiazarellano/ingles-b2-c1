@@ -91,7 +91,7 @@
         <tr><td><span class="en">would you</span> <button class="spk" data-say="Would you like a coffee?">🔊</button></td><td>/ˈwʊdʒə/</td></tr>
         <tr><td><span class="en">are you</span> <button class="spk" data-say="Where are you going?">🔊</button></td><td>/ə jə/: <i>Where're ya going?</i></td></tr>
       </table>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "formal", level: "C1", title: "Preguntas indirectas en registro formal", html: `
       <p>En correos y escritos formales, una pregunta indirecta suena más cortés que una directa:</p>
       <ul>
@@ -442,7 +442,7 @@
             { t: "For who should I ask?", fb: "Demasiado rígido, y tras preposición sería whom. Lo natural: Who should I ask for?" },
             { t: "Who should I ask?", fb: "No es incorrecta, pero cambia el sentido: no buscas a quién preguntar, sino por quién preguntar." }
           ] },
-        { text: "Mr Holt te recibe: «You're the new translator, aren't you?». Confirmas y comentas que llegas tarde:",
+        { text: "Mr Holt te recibe: «You're the new analyst, aren't you?». Confirmas y comentas que llegas tarde:",
           o: [
             { t: "I'm a bit late, aren't I?", ok: true, fb: "«Don't worry about it», dice riendo." },
             { t: "I'm a bit late, amn't I?", fb: "La forma estándar es aren't I." },

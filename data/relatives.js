@@ -63,7 +63,7 @@
         <tr><td><span class="en">that</span> (relativo) <button class="spk" data-say="the film that we saw">🔊</button></td><td>/ðət/</td><td>Débil, casi sin vocal.</td></tr>
       </table>
       <p>Las comas se oyen como pausas. Compara: <span class="en">My sister who lives in York is a vet.</span> <button class="spk" data-say="My sister who lives in York is a vet.">🔊</button> / <span class="en">My sister, who lives in York, is a vet.</span> <button class="spk" data-say="My sister, who lives in York, is a vet.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "reducidas", level: "C1", title: "Relativas reducidas e infinitivas", html: `
       <ul>
         <li><b>-ing</b> sustituye a who/which + verbo activo: <span class="en">the people <b>living</b> there</span> (= who live there), <span class="en">a road <b>leading</b> to the coast</span>.</li>

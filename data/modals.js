@@ -76,7 +76,7 @@
         <li><span class="en">I can't come.</span> <button class="spk" data-say="I can't come.">🔊</button> /aɪ ˈkɑːnt kʌm/</li>
       </ul>
       <p><i>could, should, would</i> llevan /ʊ/ corta, y la <i>l</i> es muda: no los alargues a «cuuud». <span class="en">could</span> <button class="spk" data-say="could">🔊</button> <span class="en">should</span> <button class="spk" data-say="should">🔊</button> <span class="en">mustn't</span> <button class="spk" data-say="mustn't">🔊</button> /ˈmʌsnt/ (la primera t es muda).</p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "needn", level: "C1", title: "needn't have frente a didn't need to", html: `
       <ul>
         <li><span class="en">I <b>needn't have cooked</b> so much.</span> Lo hice y no hacía falta (sobró comida).</li>

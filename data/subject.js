@@ -90,7 +90,7 @@
       </table>
       <p>Compara: <span class="en">It's late.</span> <button class="spk" data-say="It's late.">🔊</button> / <span class="en">Eats late.</span> <button class="spk" data-say="He eats late.">🔊</button></p>
       <p>Y una frase entera: <span class="en">There's no point in waiting; it's too late.</span> <button class="spk" data-say="There's no point in waiting; it's too late.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "pasiva", level: "C1", title: "It is said that… / He is said to…", html: `
       <p>Para opiniones generales o información no confirmada, el inglés formal usa la pasiva con <b>say, believe, think, report, expect, consider</b>. Hay dos estructuras:</p>
       <ul>

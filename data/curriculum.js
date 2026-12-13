@@ -11,8 +11,14 @@ window.CURRICULUM = {
     "Verbos": { key: "verbos", desc: "Tiempos, modales y estructuras del verbo." },
     "Oración": { key: "oracion", desc: "Orden de palabras, sujeto y cómo se unen las ideas." },
     "Palabra": { key: "palabra", desc: "Preposiciones, determinantes y vocabulario." },
-    "Pronunciación": { key: "pron", desc: "Sonidos, ritmo y recursos para hablar con fluidez." }
+    "Pronunciación": { key: "pron", desc: "Sonidos, ritmo y recursos para hablar con fluidez." },
+    "Repaso": { key: "otros", desc: "Fuera de la ruta: repaso de tus errores de clase." }
   },
+
+  // Unidades fuera de la ruta: acceso propio en la portada y sin peso en el progreso general.
+  extra: [
+    { id: "errores", why: "Reúne las frases y las palabras que fallaron en tus clases. Sirve para calentar antes de una clase o para comprobar, cada pocas semanas, si un error sigue vivo." }
+  ],
 
   chapters: [
     {

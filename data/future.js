@@ -55,7 +55,7 @@
         <tr><td><span class="en">Shall we go?</span> <button class="spk" data-say="Shall we go?">🔊</button></td><td>/ʃəl wi/</td><td><i>shall</i> débil en preguntas.</td></tr>
         <tr><td><span class="en">I'll have finished.</span> <button class="spk" data-say="I'll have finished by then.">🔊</button></td><td>/aɪl əv/</td><td><i>have</i> se reduce a /əv/.</td></tr>
       </table>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "inminente", level: "C1", title: "be about to, be due to, be on the verge of, be bound to", html: `
       <ul>
         <li><b>be about to</b> + infinitivo: a punto de. <span class="en">Hurry up, the film<b>'s about to</b> start.</span></li>

@@ -28,7 +28,7 @@
         <tr><td>constipated</td><td>estreñido</td><td>constipado → <b>have a cold</b></td></tr>
         <tr><td>library</td><td>biblioteca</td><td>librería → <b>bookshop</b></td></tr>
         <tr><td>carpet</td><td>moqueta, alfombra</td><td>carpeta → <b>folder</b></td></tr>
-        <tr><td>career</td><td>trayectoria profesional</td><td>carrera universitaria → <b>degree</b>: <span class="en">I did a degree in Translation.</span></td></tr>
+        <tr><td>career</td><td>trayectoria profesional</td><td>carrera universitaria → <b>degree</b>: <span class="en">I did a degree in Chemistry.</span></td></tr>
         <tr><td>argument</td><td>discusión, pelea</td><td>argumento de una película → <b>plot</b></td></tr>
         <tr><td>discussion</td><td>debate tranquilo</td><td>discusión, pelea → <b>argument / row</b></td></tr>
         <tr><td>introduce</td><td>presentar (a alguien)</td><td>introducir algo en → <b>put in / insert</b></td></tr>
@@ -69,7 +69,7 @@
       <table class="grid">
         <tr><th>Palabra</th><th>IPA</th><th>Fíjate</th></tr>
         <tr><td><span class="en">career</span> <button class="spk" data-say="career">🔊</button></td><td>/kəˈrɪə/</td><td>Acento al final, como <i>Korea</i>. No «cárier».</td></tr>
-        <tr><td><span class="en">degree</span> <button class="spk" data-say="a degree in Translation">🔊</button></td><td>/dɪˈɡriː/</td><td>Acento en la segunda, <i>ee</i> larga.</td></tr>
+        <tr><td><span class="en">degree</span> <button class="spk" data-say="a degree in Chemistry">🔊</button></td><td>/dɪˈɡriː/</td><td>Acento en la segunda, <i>ee</i> larga.</td></tr>
         <tr><td><span class="en">actually</span> <button class="spk" data-say="actually">🔊</button></td><td>/ˈæktʃuəli/</td><td>«ákchuali», con /tʃ/.</td></tr>
         <tr><td><span class="en">eventually</span> <button class="spk" data-say="eventually">🔊</button></td><td>/ɪˈventʃuəli/</td><td>Acento en <i>ven</i>.</td></tr>
         <tr><td><span class="en">library</span> <button class="spk" data-say="library">🔊</button></td><td>/ˈlaɪbrəri/</td><td>«láibrari», el diptongo /aɪ/.</td></tr>
@@ -79,7 +79,7 @@
         <tr><td><span class="en">affect</span> / <span class="en">effect</span> <button class="spk" data-say="affect. effect.">🔊</button></td><td>/əˈfekt/ – /ɪˈfekt/</td><td>Casi iguales: se distinguen por el contexto.</td></tr>
         <tr><td><span class="en">sensible</span> / <span class="en">sensitive</span> <button class="spk" data-say="sensible. sensitive.">🔊</button></td><td>/ˈsensəbl/ – /ˈsensətɪv/</td><td>Acento en la primera; la <i>-ible</i> se reduce a /əbl/.</td></tr>
       </table>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "c1pares", level: "C1", title: "Pares sutiles de nivel C1", html: `
       <ul>
         <li><b>affect</b> (verbo) / <b>effect</b> (sustantivo): <span class="en">The noise <b>affects</b> my sleep. It has a bad <b>effect</b> on me.</span> (<i>effect</i> como verbo = provocar: <span class="en">effect change</span>.)</li>
@@ -148,7 +148,7 @@
         { src: "Asistí a la boda de su hermana.", a: ["i (attended|went to) (his|her|their) sister 's wedding"], show: "I attended her sister's wedding.", why: "attend sin to; assist es ayudar." },
         { src: "Actualmente trabajo desde casa.", a: ["(currently|at the moment|nowadays|these days) i (work|am working) (from|at) home", "i (am )?currently (work|working) (from|at) home", "i (work|am working) (from|at) home (at the moment|nowadays|these days)"], show: "I'm currently working from home.", why: "Actualmente = currently / at the moment." },
         { src: "Estoy constipado.", a: ["i (have|have got|'ve got) a cold", "i am ill with a cold"], show: "I've got a cold.", why: "constipated es estreñido." },
-        { src: "Estudié la carrera de Traducción.", a: ["i (did|studied|took) a degree in translation", "i (did|studied) translation at (university|uni)", "i (have )?(a|my) degree (is )?in translation", "i studied translation"], show: "I did a degree in Translation.", why: "Carrera = degree." },
+        { src: "Estudié la carrera de Química.", a: ["i (did|studied|took) a degree in chemistry", "i (did|studied) chemistry at (university|uni)", "i (have )?(a|my) degree (is )?in chemistry", "i studied chemistry"], show: "I did a degree in Chemistry.", why: "Carrera = degree." },
         { src: "Pretendo terminar la tesis este año.", a: ["i (intend|mean|aim|plan|am planning|hope) to (finish|complete) my (thesis|dissertation) this year"], show: "I intend to finish my thesis this year.", why: "pretend es fingir; pretender = intend / aim to." },
         { src: "Tuvieron una discusión muy fuerte.", a: ["they had a (huge|big|terrible|massive|really bad|serious|heated|blazing|furious) (argument|row|fight)"], show: "They had a huge argument.", why: "Discusión con enfado = argument / row." },
         { src: "Me dio mucha vergüenza.", a: ["i was (so|really|very) embarrassed", "i felt (so|really|very) embarrassed", "it was (so|really|very) embarrassing"], show: "I was really embarrassed.", why: "embarrassed = avergonzado; embarazada es pregnant." }
@@ -324,7 +324,7 @@
       intro: "Toca las palabras en orden. Toca una ya colocada para devolverla.",
       items: [
         { a: ["Could you remind me to attend the meeting?"], why: "remind + persona + to; attend sin to." },
-        { a: ["I'm currently doing a degree in Translation."], why: "currently = actualmente; do a degree." },
+        { a: ["I'm currently doing a degree in Chemistry."], why: "currently = actualmente; do a degree." },
         { a: ["She told me she had lent him the money."], why: "tell + persona; lend – lent – lent." },
         { a: ["The new tax will affect small businesses."], why: "affect como verbo." },
         { a: ["Prices have risen since the government raised taxes.", "Since the government raised taxes, prices have risen."], why: "rise intransitivo, raise con objeto." }
@@ -391,17 +391,17 @@
 
     { id: "historia", type: "story", icon: "📖", label: "Historia interactiva", level: "B2-C1",
       title: "Primer día en la oficina de Londres",
-      intro: "Empiezas a trabajar en una agencia de traducción londinense. Elige siempre la frase natural.",
+      intro: "Empiezas a trabajar en una empresa londinense. Elige siempre la frase natural.",
       nodes: [
         { text: "Tu nueva jefa, Claire, te pregunta qué estudiaste. Le dices:",
           o: [
-            { t: "I did a degree in Translation.", ok: true, fb: "«Brilliant, that's exactly what we need.»" },
-            { t: "My career was Translation.", fb: "Claire duda: ¿tu trayectoria profesional? Carrera universitaria = degree." },
-            { t: "I made the race of Translation.", fb: "Claire se ríe sin entender. Nada de race." }
+            { t: "I did a degree in Chemistry.", ok: true, fb: "«Brilliant, that's exactly what we need.»" },
+            { t: "My career was Chemistry.", fb: "Claire duda: ¿tu trayectoria profesional? Carrera universitaria = degree." },
+            { t: "I made the race of Chemistry.", fb: "Claire se ríe sin entender. Nada de race." }
           ] },
         { text: "Te enseña la oficina y pregunta a qué te dedicas ahora:",
           o: [
-            { t: "I'm currently working on a video game project.", ok: true, fb: "«Oh, nice! We get a lot of those.»" },
+            { t: "I'm currently working on a video game project.", ok: true, fb: "«Oh, nice! That sounds like fun.»" },
             { t: "I'm actually working on a video game project.", fb: "Suena a que la corriges. Actualmente = currently." },
             { t: "I'm eventually working on a video game project.", fb: "eventually es «al final»: no tiene sentido aquí." }
           ] },
@@ -446,7 +446,7 @@
         "Una experiencia en la que eventually conseguiste algo."
       ],
       words: [70, 110],
-      model: "I did a degree in Translation and then a master's in audiovisual translation. During my degree I attended a lot of workshops, which had a big effect on my career. At first I made quite a few mistakes, but my tutors told me to keep going. I'm currently working on a dubbing project for a streaming platform. Eventually, I'd like to do a PhD." },
+      model: "I did a degree in Chemistry and then a master's in food science. During my degree I attended a lot of workshops, which had a big effect on my career. At first I made quite a few mistakes, but my tutors told me to keep going. I'm currently working on a research project for a food company. Eventually, I'd like to do a PhD." },
 
     { id: "redacta-informe", type: "write", icon: "📧", label: "Redacción", level: "C1", exam: "C1 Advanced · Writing Part 2 (informe)",
       title: "Informe sobre la biblioteca universitaria",
@@ -485,9 +485,9 @@
   missions: [
     { id: "londres", icon: "💼", title: "Primer día en Londres", desc: "Cinco decisiones para no meter la pata en tu nueva oficina.",
       steps: [{ ex: "historia" }] },
-    { id: "revisor", icon: "🔎", title: "El revisor de falsos amigos", desc: "Una editorial te contrata para limpiar las traducciones de un becario.",
+    { id: "revisor", icon: "🔎", title: "El revisor de falsos amigos", desc: "Una revista te contrata para corregir los artículos de un becario.",
       steps: [
-        { say: "Bienvenido a la <b>editorial</b>. Nuestro becario traduce palabra por palabra. Primero, calienta: une cada falso amigo con su significado real." },
+        { say: "Bienvenido a la <b>revista</b>. Nuestro becario escribe en inglés pensando en español. Primero, calienta: une cada falso amigo con su significado real." },
         { ex: "falsos-match" },
         { say: "Ahora los textos. Cada frase tiene un fallo. Encuéntralo antes de que llegue a imprenta." },
         { ex: "detective" },
@@ -495,7 +495,7 @@
         { ex: "traduce" },
         { say: "Última prueba: sesenta segundos contra el reloj." },
         { ex: "contrarreloj" },
-        { say: "Traducción impecable. El becario te pide que le prestes (lend) tus apuntes." }
+        { say: "Artículo impecable. El becario te pide que le prestes (lend) tus apuntes." }
       ] }
   ],
 

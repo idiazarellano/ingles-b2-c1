@@ -61,7 +61,7 @@
         <tr><td><span class="en">I have no idea <b>whatsoever</b>.</span> <button class="spk" data-say="I have no idea whatsoever.">🔊</button></td><td>/ˌwɒtsəʊˈevə/</td><td>El acento principal cae en <i>-ev-</i>.</td></tr>
       </table>
       <p>Compara: <span class="en">I locked the door.</span> <button class="spk" data-say="I locked the door.">🔊</button> / <span class="en">I did lock the door.</span> <button class="spk" data-say="I did lock the door.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "inversion", level: "C1", title: "Inversión tras adverbios negativos", html: `
       <p>En registro formal o literario, si la frase empieza por una expresión negativa o restrictiva, se invierte <b>como en una pregunta</b>: auxiliar + sujeto + verbo.</p>
       <table class="grid">
@@ -75,6 +75,7 @@
       <p>Si no hay auxiliar, se añade <b>do/does/did</b>: <span class="en">Little <b>did</b> I know</span>, no <s>Little I knew</s> ni <s>Little knew I</s>. Es el mismo mecanismo que ya practicas en las preguntas: si te cuesta, piensa primero en la pregunta (<span class="en">did I know?</span>) y pon delante el adverbio.</p>
       <p>La inversión condicional (<span class="en">Had I known, Should you need…</span>) se trabaja en «Conditionals & wishes».</p>` },
     { id: "tiempo", level: "C1", title: "No sooner… than, Hardly… when, Not only… but also", html: `
+      <p class="muted"><span class="en">No sooner</span> y <span class="en">Hardly</span> ya salieron en «Narrative tenses» (capítulo 3) para contar historias. Aquí se repasan y se suman las que no son narrativas: <span class="en">Not only, Only when, Not until</span>.</p>
       <ul>
         <li><span class="en"><b>No sooner had</b> we sat down <b>than</b> the phone rang.</span> (than, no <s>when</s>)</li>
         <li><span class="en"><b>Hardly / Scarcely had</b> I arrived <b>when</b> it started to rain.</span> (when, no <s>than</s>)</li>

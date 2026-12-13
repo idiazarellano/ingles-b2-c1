@@ -64,7 +64,7 @@
       </table>
       <p>Compara: <span class="en">I'll help you.</span> <button class="spk" data-say="I'll help you.">🔊</button> / <span class="en">I'd help you.</span> <button class="spk" data-say="I'd help you.">🔊</button></p>
       <p>Y una frase entera: <span class="en">If I'd known, I would've called you.</span> <button class="spk" data-say="If I'd known, I would've called you.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "inversion", level: "C1", title: "Inversión: Should, Were, Had", html: `
       <p>En registro formal se puede quitar <i>if</i> y empezar por el auxiliar:</p>
       <ul>

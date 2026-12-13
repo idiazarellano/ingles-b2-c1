@@ -85,7 +85,7 @@
         <tr><td><span class="en">thing / thin</span> <button class="spk" data-say="thing. thin.">🔊</button></td><td>/θɪŋ/ – /θɪn/</td><td>Si dices /n/, <i>sing</i> se oye como <i>sin</i>.</td></tr>
       </table>
       <p>Frase entera: <span class="en">I'm looking forward to seeing you.</span> <button class="spk" data-say="I'm looking forward to seeing you.">🔊</button></p>
-      <p class="muted">La voz es la sintética de tu navegador: sirve para entrenar el oído, no como modelo fino de acento.</p>` },
+      <p class="muted">La voz es una grabación sintética con acento británico: sirve para entrenar el oído, pero no sustituye a un hablante real.</p>` },
     { id: "subj", level: "C1", title: "Subjuntivo: insist that he be", html: `
       <p>Tras <b>insist, suggest, recommend, demand, propose, request</b> y <b>it is essential / vital / important that</b>, el registro formal usa el verbo en forma base, sin <i>s</i> y sin tiempo:</p>
       <ul>

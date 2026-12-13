@@ -50,12 +50,34 @@
   // Convierte ___ en un hueco visible.
   const withGap = (s) => String(s).replace(/_{3,}/g, '<span class="blank"></span>');
 
-  // ---------- audio (voz sintética del navegador) ----------
+  // ---------- audio ----------
+  // Si el texto tiene grabación en audio/ (data/audio.js, generado con tools/make_audio.py), suena esa;
+  // si no, la voz sintética del navegador.
+  // Hay un juego de grabaciones por acento (gb, us); el elegido se guarda con el progreso.
+  const AUDIO = window.AUDIO || {}, ACCENTS = { gb: ["UK", "británico"], us: ["US", "americano"] };
+  const accent = () => (AUDIO[P.accent] ? P.accent : AUDIO.gb ? "gb" : Object.keys(AUDIO)[0] || "gb");
+  const clip = text => (AUDIO[accent()] || {})[text];
+  let player = null;
+  function hush() {
+    if (player) { player.pause(); player = null; }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
   function speak(text, rate) {
+    const file = clip(text);
+    if (!file) return tts(text, rate);
+    hush();
+    const a = player = new Audio("audio/" + file);
+    a.playbackRate = rate ? 0.7 : 1;
+    a.play().catch(function () { if (player === a) { player = null; tts(text, rate); } });
+    return true;
+  }
+  const canSpeak = text => !!clip(text) || "speechSynthesis" in window;
+  function tts(text, rate) {
     if (!("speechSynthesis" in window)) return false;
     const u = new SpeechSynthesisUtterance(text);
     const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-    const v = vs.find(v => /en-GB/i.test(v.lang) && /natural|google/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /natural|google/i.test(v.name)) || vs[0];
+    const loc = accent() === "us" ? /en[-_]US/i : /en[-_]GB/i;
+    const v = vs.find(v => loc.test(v.lang) && /natural|google/i.test(v.name)) || vs.find(v => loc.test(v.lang)) || vs.find(v => /natural|google/i.test(v.name)) || vs[0];
     if (v) u.voice = v;
     u.lang = v ? v.lang : "en-GB"; u.rate = rate || 0.95;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -64,7 +86,7 @@
   if ("speechSynthesis" in window) speechSynthesis.getVoices(); // las voces se cargan en diferido
   document.addEventListener("click", function (e) { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
   function audioBar(text) {
-    if (!("speechSynthesis" in window)) return h("p", { class: "fb bad" }, "Este navegador no tiene síntesis de voz. Prueba con Chrome o Edge.");
+    if (!canSpeak(text)) return h("p", { class: "fb bad" }, "Este navegador no tiene síntesis de voz. Prueba con Chrome o Edge.");
     setTimeout(() => speak(text), 250);
     return h("div", { class: "row audio" }, btn("🔊 Escuchar", () => speak(text), "primary"), btn("🐢 Despacio", () => speak(text, 0.6)));
   }
@@ -82,6 +104,20 @@
     }
     if (res.fails) { if (res.fails.length) P.fails[key] = res.fails; else delete P.fails[key]; }
     save(); navBadge();
+  }
+  // Selector de acento en la cabecera
+  const accBtn = document.getElementById("accent");
+  if (accBtn) {
+    const paint = function () {
+      const a = ACCENTS[accent()] || ACCENTS.gb, label = "Acento del audio: " + a[1] + ". Pulsa para cambiar.";
+      accBtn.textContent = "🔊 " + a[0]; accBtn.title = label; accBtn.setAttribute("aria-label", label);
+    };
+    accBtn.hidden = Object.keys(AUDIO).length < 2;
+    accBtn.addEventListener("click", function () {
+      const ks = Object.keys(ACCENTS).filter(k => AUDIO[k]);
+      P.accent = ks[(ks.indexOf(accent()) + 1) % ks.length]; save(); hush(); paint();
+    });
+    paint();
   }
   const failCount = () => Object.values(P.fails).reduce((n, a) => n + a.length, 0);
 
@@ -490,12 +526,18 @@
     units.forEach(x => { PLACE[x.u.id] = true; });
     if (units.length) CHAPTERS.push(Object.assign({}, c, { units }));
   });
+  // Unidades fuera de la ruta (CUR.extra): no cuentan en el progreso general y tienen acceso propio en la portada.
+  const EXTRA = (CUR.extra || []).map(x => ({ u: unit(x.id), why: x.why })).filter(x => x.u && !PLACE[x.u.id]);
+  EXTRA.forEach(x => { PLACE[x.u.id] = true; });
   const loose = UNITS.filter(u => !PLACE[u.id]);
   if (loose.length) CHAPTERS.push({ id: "otras", title: CHAPTERS.length ? "Otras unidades" : "Unidades", units: loose.map(u => ({ u })) });
   CHAPTERS.forEach(function (c, i) {
     c.n = i + 1;
     c.units.forEach(x => { PLACE[x.u.id] = { ch: c, why: x.why, i: ORDER.length }; ORDER.push(x.u); });
   });
+  const OUT = { n: 0, title: "Fuera de la ruta", units: EXTRA };
+  EXTRA.forEach(x => { PLACE[x.u.id] = { ch: OUT, why: x.why, i: -1, extra: true }; });
+  const ALL = ORDER.concat(EXTRA.map(x => x.u));
 
   const isDone = (u, id) => !!P.done[u.id + "/" + id];
   // Progreso de una unidad: cuentan los ejercicios de las etapas; juegos, misiones y simulacro van aparte.
@@ -531,7 +573,7 @@
     let last = null, when = 0;
     for (const k in P.done) {
       const d = P.done[k].d || 0;
-      if (d > when) { const u = unit(k.split("/")[0]); if (u && PLACE[u.id]) { when = d; last = u; } }
+      if (d > when) { const u = unit(k.split("/")[0]); if (u && PLACE[u.id] && !PLACE[u.id].extra) { when = d; last = u; } }
     }
     const open = u => { const s = ustat(u); return s.t > 0 && s.d < s.t; };
     const u = (last && open(last) && last) || ORDER.find(open);
@@ -565,6 +607,7 @@
     const custom = title && typeof title === "object";
     const head = custom ? title.head : h("header", { class: "phead" }, h("h1", {}, title), sub ? h("p", { class: "muted" }, sub) : null);
     const name = custom ? title.title : title;
+    app.classList.toggle("wide", !!(custom && title.wide));
     document.title = name ? name + " · " + SITE : SITE;
     app.append(head, ...kids.flat(Infinity).filter(Boolean));
     window.scrollTo(0, 0);
@@ -635,7 +678,7 @@
   // ---------- vistas ----------
   const V = {};
   V.home = function () {
-    const o = overall(), nx = nextStep(), nf = failCount();
+    const o = overall(), nx = nextStep();
     const head = h("header", { class: "hero" },
       h("div", { class: "hero-text" },
         h("p", { class: "eyebrow" }, "Tu plan de inglés"),
@@ -668,18 +711,45 @@
       lvTiles,
       h("div", {}, h("b", {}, String(o.today)), h("small", {}, o.today === 1 ? "ejercicio hoy" : "ejercicios hoy")));
 
-    const doors = h("div", { class: "doors" },
-      h("a", { class: "door r" + (nf ? " alert" : ""), href: "#/repaso" }, h("span", { class: "big", "aria-hidden": "true" }, "🔁"), h("b", {}, "Repaso"),
-        h("small", {}, nf ? nf + (nf === 1 ? " fallo pendiente" : " fallos pendientes") + ". Mejor antes de seguir." : "Sin fallos pendientes.")),
-      h("a", { class: "door b", href: "#/examen" }, h("span", { class: "big", "aria-hidden": "true" }, "🎓"), h("b", {}, "Examen"),
-        h("small", {}, "Por parte de examen. " + o.mocks + " / " + o.mocksT + " simulacros hechos.")),
-      h("a", { class: "door c", href: "#/misiones" }, h("span", { class: "big", "aria-hidden": "true" }, "🎲"), h("b", {}, "Juegos y misiones"),
-        h("small", {}, "Contrarreloj, memory e historias con lo que ya has estudiado.")));
+    // Las secciones ya están en el menú; aquí solo queda lo que no tiene sitio en él.
+    const doors = EXTRA.length ? h("div", { class: "doors" }, EXTRA.map(function (x) {
+      const s = ustat(x.u);
+      return h("a", { class: "door", href: "#/u/" + x.u.id }, h("span", { class: "big", "aria-hidden": "true" }, x.u.icon), h("b", {}, x.u.title),
+        h("small", {}, x.u.subtitle + ". Fuera de la ruta. " + (s.d ? s.d + " / " + s.t + " ejercicios." : "Sin empezar.")));
+    })) : null;
 
-    page({ head, title: "" }, null, cont, stats,
-      h("h2", { class: "sec" }, "Accesos rápidos"), doors,
+    // Copia de seguridad: el progreso vive en este navegador; el fichero permite guardarlo o llevarlo a otro.
+    const msg = h("span", { class: "muted", role: "status" });
+    const pickFile = h("input", { type: "file", accept: ".json,application/json", hidden: true });
+    pickFile.addEventListener("change", function () {
+      const file = pickFile.files[0]; if (!file) return;
+      const rd = new FileReader();
+      rd.onload = function () {
+        let d = null;
+        try { d = JSON.parse(rd.result); } catch (e) { /* no es JSON */ }
+        const data = d && d.app === "ingles-web" ? d.data : null;
+        if (!data || typeof data.done !== "object" || typeof data.fails !== "object") { msg.textContent = "Ese fichero no es una copia de esta web."; return; }
+        const n = Object.keys(data.done).length, mine = Object.keys(P.done).length;
+        if (!confirm("La copia" + (d.date ? " del " + new Date(d.date).toLocaleDateString("es-ES") : "") + " tiene " + n + " ejercicios hechos. Sustituirá al progreso de este navegador (" + mine + " hechos). ¿Continuar?")) { pickFile.value = ""; return; }
+        P = Object.assign({ done: {}, fails: {} }, data); save(); route();
+      };
+      rd.readAsText(file);
+    });
+    const backup = h("details", { class: "fold backup" },
+      h("summary", {}, h("span", { class: "ctext" }, h("b", {}, "Copia de seguridad"), h("small", {}, "El progreso se guarda solo en este navegador. Expórtalo para no perderlo o para llevarlo a otro dispositivo.")), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+      h("div", { class: "row", style: "padding:0 16px 14px" },
+        btn("Exportar progreso", function () {
+          const day = new Date().toISOString().slice(0, 10);
+          const url = URL.createObjectURL(new Blob([JSON.stringify({ app: "ingles-web", v: 1, date: Date.now(), data: P }, null, 1)], { type: "application/json" }));
+          const a = h("a", { href: url, download: "ingles-progreso-" + day + ".json" });
+          document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+          msg.textContent = "Copia descargada: ingles-progreso-" + day + ".json";
+        }, "primary"),
+        btn("Importar progreso", () => pickFile.click()), pickFile, msg));
+
+    page({ head, title: "" }, null, cont, stats, doors,
       h("div", { class: "sechead" }, h("h2", { class: "sec" }, "Tu ruta"), h("a", { href: "#/ruta" }, "Ver el temario completo →")),
-      pathMap({}));
+      pathMap({}), backup);
   };
 
   // Temario completo: por capítulos (ruta) o por bloques temáticos.
@@ -729,7 +799,7 @@
   // Unidad: su sitio en la ruta, recorrido por etapas y pruebas finales. Los ejercicios se despliegan en la propia página.
   V.u = function (id) {
     const u = unit(id); if (!u) return go("#/ruta");
-    const pl = PLACE[u.id], pv = ORDER[pl.i - 1], nxU = ORDER[pl.i + 1];
+    const pl = PLACE[u.id], out = !!pl.extra, pv = out ? null : ORDER[pl.i - 1], nxU = out ? null : ORDER[pl.i + 1];
     const S = []; // por etapa: { box, els[], open[] , refresh }
     const ipaSeen = new Set(); // cada palabra difícil lleva IPA solo la primera vez que sale en la unidad
     let firstOpen = -1;
@@ -749,8 +819,43 @@
         const n = ustat(u).next; if (n < 0 || !S[n]) return;
         S[n].box.open = true; reveal(S[n].box); S[n].box.querySelector("summary").focus({ preventScroll: true });
       }, "primary"));
-      else if (s.t) contBox.append(h("span", { class: "donemsg" }, "Etapas completadas. "), nxU ? h("a", { class: "btn primary", href: "#/u/" + nxU.id }, "Siguiente unidad: " + nxU.title + " →") : h("a", { class: "btn primary", href: "#/examen" }, "Ir al examen →"));
+      else if (s.t) contBox.append(h("span", { class: "donemsg" }, "Etapas completadas. "), nxU ? h("a", { class: "btn primary", href: "#/u/" + nxU.id }, "Siguiente unidad: " + nxU.title + " →") : out ? h("a", { class: "btn primary", href: "#/" }, "Volver al inicio") : h("a", { class: "btn primary", href: "#/examen" }, "Ir al examen →"));
       if (s.xt) contBox.append(btn("Simulacro, misiones y juegos (" + s.xd + " / " + s.xt + ")", () => reveal(extras), "ghost"));
+      refreshSide(s);
+    }
+
+    // Columna lateral: las unidades del capítulo y, dentro de la actual, sus etapas.
+    const sideBox = h("div", { class: "side-body" });
+    // La etapa que está en pantalla se resalta al desplazarse; la negrita marca la siguiente pendiente.
+    let hereN = -1;
+    const onScroll = function () {
+      if (!document.body.contains(sideBox)) return window.removeEventListener("scroll", onScroll);
+      let n = -1;
+      S.forEach(function (x, i) { if (x.box.getBoundingClientRect().top < window.innerHeight * .4) n = i; });
+      if (n >= 0 && S[n].box.getBoundingClientRect().bottom < 80) n = -1;
+      if (n === hereN) return;
+      hereN = n;
+      sideBox.querySelectorAll(".side-stages > li").forEach((li, i) => li.classList.toggle("here", i === n));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const jump = function (el) { if (el.tagName === "DETAILS") el.open = true; reveal(el); if (!bigScreen()) sideCh.open = false; };
+    function refreshSide(s) {
+      sideBox.innerHTML = "";
+      sideBox.append(h("ol", { class: "side-units" }, pl.ch.units.map(function (x) {
+        const cur = x.u === u, xs = cur ? s : ustat(x.u);
+        const li = h("li", { class: "is-" + xs.status + (cur ? " cur" : "") },
+          h("a", { href: "#/u/" + x.u.id, "aria-current": cur ? "page" : null },
+            h("span", { class: "smark", "aria-hidden": "true" }, xs.status === "done" ? "✓" : x.u.icon),
+            h("span", { class: "ctext" }, h("b", {}, x.u.title), h("small", {}, xs.status === "going" ? xs.d + " / " + xs.t + " ejercicios" : STATUS[xs.status]))));
+        if (cur) li.append(h("ol", { class: "side-stages" },
+          (u.path || []).map(function (st, n) {
+            const c = xs.stages[n].d === xs.stages[n].t;
+            return h("li", { class: (c ? "complete" : n === xs.next ? "now" : "") + (n === hereN ? " here" : "") }, h("button", { type: "button", title: c ? "Etapa completada" : n === xs.next ? "Siguiente etapa pendiente" : null, onclick: () => jump(S[n].box) },
+              h("span", { class: "smark", "aria-hidden": "true" }, c ? "✓" : String(n + 1)), h("span", {}, st.title, st.level && !st.title.includes(st.level) ? h("small", {}, " " + st.level) : null)));
+          }),
+          xs.xt ? h("li", {}, h("button", { type: "button", onclick: () => jump(extras) }, h("span", { class: "smark", "aria-hidden": "true" }, "★"), h("span", {}, "Pon a prueba la unidad", h("small", {}, " " + xs.xd + " / " + xs.xt)))) : null));
+        return li;
+      })));
     }
 
     (u.path || []).forEach(function (st, n) {
@@ -776,7 +881,7 @@
           ex.exam ? h("span", { class: "tag exam" }, ex.exam) : null, state, h("span", { class: "chev", "aria-hidden": "true" }, "▾"));
         const wrap = h("div", { class: "practice" }, h("div", { class: "kind" }, x.pre ? "🔍 Antes de la teoría" : "✏️ Práctica"), head, panel);
         const mark = function () { const d = P.done[key]; state.textContent = !d ? "" : d.best === 1 ? "★" : "✓"; head.classList.toggle("done", !!d); };
-        const close = function () { panel.hidden = true; panel.innerHTML = ""; wrap.classList.remove("open"); head.setAttribute("aria-expanded", "false"); if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+        const close = function () { panel.hidden = true; panel.innerHTML = ""; wrap.classList.remove("open"); head.setAttribute("aria-expanded", "false"); hush(); };
         const open = function (o) {
           panel.hidden = false; wrap.classList.add("open"); head.setAttribute("aria-expanded", "true");
           playExercise(u, ex, panel, o || {}, function (res, body) {
@@ -820,27 +925,35 @@
 
     const head = h("header", { class: "uhead " + blkClass(u) },
       h("nav", { class: "crumbs", "aria-label": "Dónde estás" },
-        h("a", { href: "#/ruta" }, "Ruta"), h("span", { "aria-hidden": "true" }, " › "), h("span", {}, "Capítulo " + pl.ch.n + " · " + pl.ch.title)),
+        h("a", { href: out ? "#/" : "#/ruta" }, out ? "Inicio" : "Ruta"), h("span", { "aria-hidden": "true" }, " › "), h("span", {}, out ? pl.ch.title : "Capítulo " + pl.ch.n + " · " + pl.ch.title)),
       h("div", { class: "uhead-main" }, ringBox,
         h("div", { class: "uhead-text" },
-          h("div", { class: "tags" }, chip(u.block || "Unidad"), h("span", { class: "tag lvl" }, "Unidad " + (pl.i + 1) + " de " + ORDER.length), status),
+          h("div", { class: "tags" }, chip(u.block || "Unidad"), h("span", { class: "tag lvl" }, out ? pl.ch.title : "Unidad " + (pl.i + 1) + " de " + ORDER.length), status),
           h("h1", {}, u.title), h("p", { class: "muted" }, u.subtitle))),
-      pl.why ? h("p", { class: "whynow" }, h("b", {}, "Por qué ahora. "), pl.why) : null,
+      pl.why ? h("p", { class: "whynow" }, h("b", {}, out ? "Para qué sirve. " : "Por qué ahora. "), pl.why) : null,
       levels, contBox);
+    const bigScreen = () => !window.matchMedia || window.matchMedia("(min-width: 1001px)").matches;
+    const ci = CHAPTERS.indexOf(pl.ch), chLink = (c, label) => c ? h("a", { href: "#/u/" + c.units[0].u.id, title: c.title }, label) : h("span", {});
+    const sideCh = h("details", { class: "side-ch", open: bigScreen() },
+      h("summary", {}, h("small", { class: "eyebrow" }, out ? "Repaso personal" : "Capítulo " + pl.ch.n + " de " + CHAPTERS.length), h("b", {}, pl.ch.title), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+      sideBox,
+      out ? null : h("p", { class: "side-nav" }, chLink(CHAPTERS[ci - 1], "← Capítulo " + ci), chLink(CHAPTERS[ci + 1], "Capítulo " + (ci + 2) + " →")));
+    const aside = h("aside", { class: "side " + blkClass(u), "aria-label": "Contenidos del capítulo" },
+      h("a", { class: "side-back", href: out ? "#/" : "#/ruta" }, out ? "← Volver al inicio" : "← Volver a la ruta"), sideCh);
     refreshHead();
 
     const side = (x, label, cls) => x
       ? h("a", { class: "card " + cls, href: "#/u/" + x.id }, h("span", { class: "ctext" }, h("small", {}, label), h("b", {}, x.title)))
       : h("span", { class: "card-gap" });
-    const prevnext = h("nav", { class: "prevnext", "aria-label": "Unidad anterior y siguiente" },
+    const prevnext = out ? null : h("nav", { class: "prevnext", "aria-label": "Unidad anterior y siguiente" },
       side(pv, "← Unidad anterior", "prev"),
       nxU ? side(nxU, "Unidad siguiente →", "nextu")
         : h("a", { class: "card nextu", href: "#/examen" }, h("span", { class: "ctext" }, h("small", {}, "Fin de la ruta →"), h("b", {}, (CUR.goal || {}).title || "Examen"))));
 
-    page({ head, title: u.title }, null,
+    page({ head: h("div", { class: "ulayout" }, aside, h("div", { class: "umain" }, head,
       h("h2", { class: "sec" }, "Etapas"),
       h("p", { class: "muted" }, "Síguelas en orden: cada una explica algo y lo practica a continuación. Los ejercicios se abren aquí mismo."),
-      stages, extras.querySelector(".card") ? extras : null, prevnext);
+      stages, extras.querySelector(".card") ? extras : null, prevnext)), title: u.title, wide: true });
   };
 
   V.e = function (uid, exid, back) {
@@ -911,7 +1024,11 @@
   // Juegos y misiones, unidad a unidad y en el orden de la ruta.
   V.misiones = function () {
     const nx = nextStep();
+    const n = ((P.reto || {}).log || []).length;
     page("Juegos y misiones", "La parte lúdica, separada del estudio. Cada bloque usa lo que se practica en su unidad, así que rinde más después de haber hecho sus etapas.",
+      CH ? h("a", { class: "card unit", href: "#/reto" }, h("span", { class: "ico", "aria-hidden": "true" }, "🎲"),
+        h("span", { class: "ctext" }, h("b", {}, "Reto de redacción"), h("small", {}, "Un tema, un estilo que cambia y palabras de tus unidades que tienen que aparecer.")),
+        h("span", { class: "tag" }, n ? n + (n === 1 ? " hecho" : " hechos") : "Nuevo")) : null,
       CHAPTERS.map(function (c) {
         const boxes = c.units.map(function (x) {
           const u = x.u, s = ustat(u); if (!s.xt) return null;
@@ -926,6 +1043,97 @@
         }).filter(Boolean);
         return boxes.length ? [h("h3", { class: "tramo" }, "Capítulo " + c.n + " · " + c.title), boxes] : null;
       }));
+  };
+
+  // Reto de redacción: se sortean tema, estilo, palabras y estructuras (data/challenge.js).
+  // Las palabras se detectan en el texto; las estructuras se marcan a mano.
+  const CH = window.CHALLENGE;
+  const pick = (a, n) => shuffle(a).slice(0, n);
+  function targetRe(it) {
+    let src = it.re;
+    if (!src) {
+      const ws = it.w.toLowerCase().split(/\s+/), esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const first = ws[0].replace(/(e|y)$/, "");
+      src = [esc(first) + "[a-z]*"].concat(ws.slice(1).map(esc)).join("\\s+");
+    }
+    return new RegExp("(^|[^a-z]|(?='))(" + src.replace(/ /g, "\\s+") + ")(?![a-z])", "i");
+  }
+  let reto = null; // el reto en pantalla sobrevive a un cambio de vista
+  V.reto = function () {
+    if (!CH) return go("#/misiones");
+    P.reto = P.reto || { n: 6, log: [] };
+    const started = new Set(ORDER.filter(u => ustat(u).d > 0).map(u => u.id));
+    const pool = function (list, need) { const mine = list.filter(x => started.has(x.u)); return mine.length >= need * 2 ? mine : list; };
+    function deal(keep) {
+      const n = P.reto.n;
+      reto = {
+        topic: keep ? reto.topic : pick(CH.topics, 1)[0],
+        style: pick(CH.styles.filter(x => !reto || x !== reto.style), 1)[0],
+        vocab: keep ? reto.vocab : pick(pool(CH.vocab, n), n),
+        structs: keep ? reto.structs : pick(pool(CH.structures, 2), 2),
+        text: keep ? reto.text : ""
+      };
+    }
+    if (!reto) deal(false);
+    const r = reto, limited = pool(CH.vocab, P.reto.n) !== CH.vocab;
+    const seg = h("div", { class: "seg", role: "group", "aria-label": "Cuántas palabras" },
+      [4, 6, 8, 10].map(n => h("button", { class: "btn" + (P.reto.n === n ? " on" : ""), type: "button", "aria-pressed": String(P.reto.n === n), onclick: () => { P.reto.n = n; save(); deal(false); V.reto(); } }, n + " palabras")));
+    const chips = r.vocab.map(function (it) {
+      const pl = PLACE[it.u], li = h("li", { title: pl ? "De la unidad «" + unit(it.u).title + "»" : null }, h("b", { class: "en" }, it.w), h("small", {}, it.es));
+      li.re = targetRe(it); return li;
+    });
+    const structs = r.structs.map(st => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), " " + st.t + " ", h("span", { class: "muted en" }, "(" + st.eg + ")"))));
+    const ta = h("textarea", { rows: "12", placeholder: "Write here…", spellcheck: "true", "aria-label": "Tu texto" });
+    ta.value = r.text;
+    const meter = h("p", { class: "muted wc" });
+    const hits = () => chips.filter(c => c.classList.contains("hit")).length;
+    function scan() {
+      r.text = ta.value;
+      const flat = ta.value.replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+      chips.forEach(c => c.classList.toggle("hit", c.re.test(flat)));
+      const n = countWords(ta.value), w = r.style.words;
+      meter.textContent = n + " palabras" + (n < w[0] ? " · te faltan " + (w[0] - n) : n > w[1] ? " · te sobran " + (n - w[1]) : " ✓") + " · " + hits() + " / " + chips.length + " palabras del reto";
+    }
+    ta.addEventListener("input", scan); scan();
+    const mine = pick(MY_ERRORS, 2);
+    const errs = h("ul", { class: "checklist" }, mine.map(m => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), " 🎯 " + m))));
+    const brief = () => "Topic: " + r.topic + "\nStyle: " + r.style.name + " (" + r.style.reg + ", " + r.style.words[0] + "-" + r.style.words[1] + " words)\nTarget language: " +
+      r.vocab.map(v => v.w).join("; ") + "\nStructures: " + r.structs.map(x => x.eg).join(" / ") + "\n\n" + ta.value;
+    const copy = btn("Copiar encargo y texto", function () { navigator.clipboard && navigator.clipboard.writeText(brief()); copy.textContent = "Copiado ✓"; }, "ghost");
+    const out = h("div", {});
+    const end = btn("He terminado", function () {
+      const min = Math.round(r.style.words[0] * .6);
+      if (countWords(ta.value) < min) { ta.focus(); meter.textContent += " · escribe al menos " + min + " para terminar"; return; }
+      const sc = hits() + structs.filter(li => li.querySelector("input").checked).length, tot = chips.length + structs.length;
+      P.reto.log.unshift({ d: Date.now(), topic: r.topic, style: r.style.name, s: sc, t: tot, text: ta.value });
+      P.reto.log = P.reto.log.slice(0, 12); save();
+      end.remove(); out.innerHTML = "";
+      out.append(verdict({ score: sc, total: tot, note: "palabras detectadas y estructuras marcadas" }),
+        h("p", { class: "muted" }, "El texto queda guardado abajo, en «Retos anteriores». Para una corrección de verdad, copia el encargo con el texto y pásaselo a tu profesora o a un asistente."),
+        h("div", { class: "row" },
+          btn("Mismo tema, otro estilo", () => { deal(true); reto.text = ""; V.reto(); }, "primary"),
+          btn("Reto nuevo", () => { deal(false); V.reto(); })));
+    }, "primary");
+    const log = P.reto.log.length ? h("details", { class: "fold" },
+      h("summary", {}, h("span", { class: "ctext" }, h("b", {}, "Retos anteriores"), h("small", {}, "Los últimos " + P.reto.log.length + ", con su texto.")), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+      h("div", { class: "list", style: "padding:0 16px 12px" }, P.reto.log.map(x => [
+        h("p", { class: "muted", style: "margin:.6em 0 0" }, new Date(x.d).toLocaleDateString("es-ES") + " · " + x.topic + " · " + x.style + " · " + x.s + " / " + x.t),
+        h("div", { class: "reto-old en" }, x.text)]))) : null;
+    page({ head: h("header", { class: "phead" }, backLink("#/misiones", "Juegos y misiones"), h("h1", {}, "🎲 Reto de redacción"),
+      h("p", { class: "muted" }, "Un tema, un estilo y unas cuantas palabras que tienen que aparecer. Repite el mismo tema en otro estilo para notar cómo cambia el registro.")), title: "Reto de redacción" }, null,
+      h("div", { class: "row" }, seg, btn("🎲 Reto nuevo", () => { deal(false); V.reto(); }, "ghost"), btn("Otro estilo", () => { deal(true); V.reto(); }, "ghost"), btn("Otro tema", () => { reto.topic = pick(CH.topics.filter(t => t !== reto.topic), 1)[0]; V.reto(); }, "ghost")),
+      h("div", { class: "reto-brief" },
+        h("div", {}, h("small", { class: "eyebrow" }, "Tema"), h("b", {}, r.topic)),
+        h("div", {}, h("small", { class: "eyebrow" }, "Estilo · " + r.style.reg), h("b", {}, r.style.name), h("small", {}, r.style.tip)),
+        h("div", {}, h("small", { class: "eyebrow" }, "Extensión"), h("b", {}, r.style.words[0] + "–" + r.style.words[1] + " palabras"), h("small", {}, "El contador avisa si te quedas corto o te pasas."))),
+      h("h3", { class: "wstep" }, "Palabras que tienen que aparecer"),
+      h("p", { class: "muted" }, "Se marcan solas al escribirlas, en cualquier forma (took up, carrying out)." + (limited ? " Salen solo de las unidades que ya has empezado." : " Salen de todo el temario; cuando avances, se limitarán a lo que hayas estudiado.")),
+      h("ul", { class: "targets" }, chips),
+      h("h3", { class: "wstep" }, "Y dos estructuras"),
+      h("ul", { class: "checklist" }, structs),
+      ta, meter,
+      h("h3", { class: "wstep" }, "Revisa antes de terminar"), errs,
+      h("div", { class: "row" }, end, copy), out, log);
   };
 
   // Reproduce una secuencia (misión o simulacro): narración y ejercicios alternados, con cuenta atrás opcional.
@@ -981,7 +1189,7 @@
 
   V.repaso = function () {
     const rows = [];
-    ORDER.forEach(u => u.exercises.forEach(function (ex) {
+    ALL.forEach(u => u.exercises.forEach(function (ex) {
       const f = P.fails[u.id + "/" + ex.id];
       if (f && f.length && ex.items) rows.push([u, ex]);
     }));
@@ -1012,7 +1220,7 @@
     const n = failCount(); el.textContent = n ? String(n) : ""; el.hidden = !n;
     if (n) el.setAttribute("aria-label", n + (n === 1 ? " fallo pendiente" : " fallos pendientes"));
   }
-  const SECTION = { u: "ruta", e: "ruta", biblioteca: "ruta", m: "misiones", x: "examen" };
+  const SECTION = { u: "ruta", e: "ruta", biblioteca: "ruta", m: "misiones", reto: "misiones", x: "examen" };
   let started = false;
   function route() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
@@ -1025,7 +1233,7 @@
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    hush();
     V[name](parts[1], parts[2], query);
     navBadge();
     // Al cambiar de vista, el foco pasa al contenido (lectores de pantalla y teclado).
