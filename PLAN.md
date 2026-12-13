@@ -1,0 +1,58 @@
+# Plan del temario
+
+Cada unidad es un fichero `data/<id>.js` con la misma estructura que `data/conditionals.js`: teoría, ejercicios, etapas, juegos, misiones y simulacro opcional. El orden de las tandas sigue las prioridades del *Informe de errores sistemáticos*.
+
+Estado: ✅ hecha · 🔨 en curso · ⏳ pendiente
+
+## Tanda 1: tus errores más frecuentes
+| # | id | Unidad | Bloque | Informe | Libros | Estado |
+|---|---|---|---|---|---|---|
+| 0 | cond | Conditionals & wishes | Verbos | 4 | EGU 25, 38-41; AGU 83-86 | ✅ |
+| 1 | questions | Preguntas directas e indirectas | Oración | 1 ⭐ | EGU 49-51; AGU 45 | ✅ |
+| 2 | subject | Sujeto obligatorio: it, there, it's de relleno | Oración | 2 | EGU 84; AGU 60-62 | ✅ |
+| 3 | patterns | Verbos + estructura: -ing, to, make/let, want sb to, would rather | Verbos | 3 | EGU 53-66; AGU 33-40 | ✅ |
+| 4 | perfect | Present perfect, past simple, for/since | Verbos | 4 | EGU 7-14; AGU 3-7 | ✅ |
+
+## Tanda 2: la palabra
+| # | id | Unidad | Bloque | Informe | Libros | Estado |
+|---|---|---|---|---|---|---|
+| 5 | prepositions | Preposiciones dependientes | Palabra | 5 | EGU 128-136; Common Mistakes | ⏳ |
+| 6 | determiners | Artículos, determinantes y concordancia | Palabra | 6 | EGU 68-91 | ⏳ |
+| 7 | falsefriends | Falsos amigos y palabras confundidas | Palabra | 7 | Common Mistakes; Vocabulary in Use | ⏳ |
+| 8 | phrasal | Phrasal verbs esenciales | Palabra | 3 | Phrasal Verbs in Use B2/C1 | ⏳ |
+
+## Tanda 3: pronunciación y fluidez
+| # | id | Unidad | Bloque | Informe | Libros | Estado |
+|---|---|---|---|---|---|---|
+| 9 | vowels | Vocales: /æ ʌ ɑː/, /ɪ iː/, /ʊ uː/ | Pronunciación | 8, 8b | Pronunciation in Use B2 | ⏳ |
+| 10 | consonants | Consonantes: /z/ final, /ð/, finales, -ing, -ed | Pronunciación | 8, 8b | Pronunciation in Use B2/C1 | ⏳ |
+| 11 | fluency | Fluidez: alternativas a okay, parafrasear, ganar tiempo | Pronunciación | 9 | Passages 2; Successful Writing | ⏳ |
+
+## Tanda 4: el resto de los verbos
+| # | id | Unidad | Bloque | Informe | Libros | Estado |
+|---|---|---|---|---|---|---|
+| 12 | narrative | Tiempos narrativos y verbos irregulares | Verbos | 4 | EGU 5-6, 15-16 | ⏳ |
+| 13 | future | Futuros | Verbos | — | EGU 19-25; AGU 13-17 | ⏳ |
+| 14 | modals | Modales: deducción, obligación, modal perfects | Verbos | — | EGU 26-37; AGU 18-28 | ⏳ |
+| 15 | passive | Pasiva y causativa (have sth done) | Verbos | 4 | EGU 42-46; AGU 41-44 | ⏳ |
+| 16 | reported | Estilo indirecto | Verbos | 1 | EGU 47-48; AGU 46-48 | ⏳ |
+
+## Tanda 5: oración compleja y léxico C1
+| # | id | Unidad | Bloque | Informe | Libros | Estado |
+|---|---|---|---|---|---|---|
+| 17 | relatives | Oraciones de relativo | Oración | — | EGU 92-97; AGU 63-67 | ⏳ |
+| 18 | emphasis | Énfasis: cleft sentences e inversión | Oración | — | AGU 99-100; Destination C1 | ⏳ |
+| 19 | linkers | Conectores y cohesión | Oración | — | AGU 87-95; Successful Writing | ⏳ |
+| 20 | collocations | Colocaciones e idioms | Palabra | — | Collocations / Idioms in Use | ⏳ |
+| 21 | wordform | Formación de palabras (Use of English Part 3) | Palabra | — | Destination B2/C1 | ⏳ |
+
+## Cambios en el motor
+- Biblioteca agrupada por bloque (Verbos, Oración, Palabra, Pronunciación).
+- Quitar los textos de «prototipo con una sola unidad».
+- Las pruebas de `test/check.test.js` deben recorrer todas las unidades.
+
+## Reglas para cada unidad
+- Ejercicios originales; los libros solo fijan el temario.
+- Explicaciones en español, ejemplos en inglés británico, con los calcos del español en primer plano.
+- Ejemplos de error sacados del informe cuando existan (sin datos personales).
+- Niveles B2 y C1 separados en etapas; al menos un ejercicio con formato de examen.

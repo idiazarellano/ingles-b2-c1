@@ -504,19 +504,21 @@
       h("div", { class: "stats" },
         h("div", {}, h("b", {}, doneN + " / " + total), h("small", {}, "ejercicios hechos")),
         h("div", {}, h("b", {}, String(failCount())), h("small", {}, "fallos por repasar")),
-        h("div", {}, h("b", {}, String(UNITS.length)), h("small", {}, "unidad en este prototipo"))),
+        h("div", {}, h("b", {}, String(UNITS.length)), h("small", {}, UNITS.length === 1 ? "unidad" : "unidades"))),
       failCount() ? h("p", {}, h("a", { class: "btn primary", href: "#/repaso" }, "Repasar mis fallos")) : null);
   };
 
   V.biblioteca = function () {
+    const ORDER = ["Verbos", "Oración", "Palabra", "Pronunciación"];
+    const blocks = [...new Set(UNITS.map(u => u.block || "Otros"))]
+      .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
     page("Biblioteca", "Unidades por tema.",
-      h("div", { class: "list" }, UNITS.map(function (u) {
+      blocks.map(b => [h("h2", {}, b), h("div", { class: "list" }, UNITS.filter(u => (u.block || "Otros") === b).map(function (u) {
         const n = u.exercises.filter(e => P.done[u.id + "/" + e.id]).length;
         return h("a", { class: "card unit", href: "#/u/" + u.id }, h("span", { class: "ico" }, u.icon),
           h("span", { class: "ctext" }, h("b", {}, u.title), h("small", {}, u.subtitle)),
           h("span", { class: "tag" }, n + " / " + u.exercises.length));
-      })),
-      h("p", { class: "muted" }, "Este prototipo incluye una sola unidad. El resto del temario se añadirá con la misma estructura."));
+      }))]));
   };
 
   // IPA discreto: tras la primera aparición de cada palabra del diccionario de la unidad
