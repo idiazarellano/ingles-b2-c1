@@ -476,52 +476,231 @@
     return h("div", { class: "result" }, h("div", { class: "score" }, res.score + " / " + res.total), h("div", {}, msg + (res.note ? " (" + res.note + ")" : "")));
   }
 
-  // ---------- vistas ----------
+  // ---------- temario: capítulos, orden y progreso ----------
   const unit = id => UNITS.find(u => u.id === id);
   const exOf = (u, id) => u.exercises.find(e => e.id === id);
   const go = hash => { location.hash = hash; };
+  const SITE = "English B2 → C1";
+  // El orden de la ruta vive en data/curriculum.js. Sin ese fichero, todas las unidades forman un único capítulo.
+  const CUR = window.CURRICULUM || {}, BLOCKS = CUR.blocks || {};
+  const blkClass = u => "blk-" + ((BLOCKS[u.block] || {}).key || "otros");
+  const CHAPTERS = [], PLACE = {}, ORDER = [];
+  (CUR.chapters || []).forEach(function (c) {
+    const units = (c.units || []).map(x => ({ u: unit(x.id), why: x.why })).filter(x => x.u && !PLACE[x.u.id]);
+    units.forEach(x => { PLACE[x.u.id] = true; });
+    if (units.length) CHAPTERS.push(Object.assign({}, c, { units }));
+  });
+  const loose = UNITS.filter(u => !PLACE[u.id]);
+  if (loose.length) CHAPTERS.push({ id: "otras", title: CHAPTERS.length ? "Otras unidades" : "Unidades", units: loose.map(u => ({ u })) });
+  CHAPTERS.forEach(function (c, i) {
+    c.n = i + 1;
+    c.units.forEach(x => { PLACE[x.u.id] = { ch: c, why: x.why, i: ORDER.length }; ORDER.push(x.u); });
+  });
+
+  const isDone = (u, id) => !!P.done[u.id + "/" + id];
+  // Progreso de una unidad: cuentan los ejercicios de las etapas; juegos, misiones y simulacro van aparte.
+  function ustat(u) {
+    const s = { d: 0, t: 0, lv: {}, stages: [], xd: 0, xt: 0 };
+    (u.path || []).forEach(function (st) {
+      const ids = st.steps.filter(x => x.ex).map(x => x.ex), d = ids.filter(id => isDone(u, id)).length;
+      const L = s.lv[st.level || "—"] = s.lv[st.level || "—"] || { d: 0, t: 0 };
+      s.stages.push({ d, t: ids.length }); s.d += d; s.t += ids.length; L.d += d; L.t += ids.length;
+    });
+    const extras = (u.games || []).concat((u.missions || []).map(m => "seq:" + m.id), u.mock ? ["seq:" + u.mock.id] : []);
+    s.xt = extras.length; s.xd = extras.filter(id => isDone(u, id)).length;
+    s.pct = s.t ? s.d / s.t : 0;
+    s.status = !s.d ? "new" : s.d < s.t ? "going" : "done";
+    s.next = s.stages.findIndex(x => x.d < x.t);
+    return s;
+  }
+  function overall() {
+    const o = { d: 0, t: 0, lv: {}, units: 0, today: 0, mocks: 0, mocksT: 0 };
+    ORDER.forEach(function (u) {
+      const s = ustat(u);
+      o.d += s.d; o.t += s.t; if (s.status === "done") o.units++;
+      for (const k in s.lv) { const L = o.lv[k] = o.lv[k] || { d: 0, t: 0 }; L.d += s.lv[k].d; L.t += s.lv[k].t; }
+      if (u.mock) { o.mocksT++; if (isDone(u, "seq:" + u.mock.id)) o.mocks++; }
+    });
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    for (const k in P.done) if ((P.done[k].d || 0) >= t0.getTime()) o.today++;
+    o.pct = o.t ? o.d / o.t : 0;
+    return o;
+  }
+  // Paso siguiente: la unidad en la que se trabajó por última vez si sigue abierta; si no, la primera sin terminar de la ruta.
+  function nextStep() {
+    let last = null, when = 0;
+    for (const k in P.done) {
+      const d = P.done[k].d || 0;
+      if (d > when) { const u = unit(k.split("/")[0]); if (u && PLACE[u.id]) { when = d; last = u; } }
+    }
+    const open = u => { const s = ustat(u); return s.t > 0 && s.d < s.t; };
+    const u = (last && open(last) && last) || ORDER.find(open);
+    if (!u) return null;
+    const s = ustat(u);
+    return { u, s, n: s.next, st: u.path[s.next], resumed: u === last };
+  }
+
+  // ---------- piezas de interfaz ----------
+  const pc = p => Math.round(p * 100) + " %";
+  // Anillo de progreso con un icono o un texto en el centro.
+  function ring(p, size, inner, cls) {
+    p = Math.max(0, Math.min(1, p || 0));
+    const svg = '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle class="rt" cx="18" cy="18" r="16"/>' +
+      (p > 0 ? '<circle class="rv" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="' + (p * 100).toFixed(1) + ' 100" transform="rotate(-90 18 18)"/>' : "") + "</svg>";
+    const e = h("span", { class: "ring " + (cls || ""), role: "img", "aria-label": pc(p) + " completado", style: "--sz:" + size + "px", html: svg });
+    e.append(h("span", { "aria-hidden": "true" }, inner));
+    return e;
+  }
+  function bar(p, label) {
+    p = Math.max(0, Math.min(1, p || 0));
+    return h("span", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(p * 100)), "aria-label": label || "Progreso" },
+      h("i", { style: "width:" + (p * 100).toFixed(1) + "%" }));
+  }
+  const chip = (text, cls) => h("span", { class: "chip " + (cls || "") }, text);
+  const STATUS = { new: "Sin empezar", going: "En curso", done: "Completada" };
+
+  // title: texto, o { head: nodo de cabecera, title: texto para la pestaña }
   function page(title, sub, ...kids) {
     app.innerHTML = "";
-    app.append(h("header", { class: "phead" }, h("h1", {}, title), sub ? h("p", { class: "muted" }, sub) : null), ...kids.flat(Infinity).filter(Boolean));
+    const custom = title && typeof title === "object";
+    const head = custom ? title.head : h("header", { class: "phead" }, h("h1", {}, title), sub ? h("p", { class: "muted" }, sub) : null);
+    const name = custom ? title.title : title;
+    document.title = name ? name + " · " + SITE : SITE;
+    app.append(head, ...kids.flat(Infinity).filter(Boolean));
     window.scrollTo(0, 0);
   }
-  function exCard(u, ex, back) {
+  const backLink = (hash, label) => h("p", { class: "back" }, h("a", { href: hash }, "← " + label));
+
+  function exCard(u, ex, back, ctx) {
     const d = P.done[u.id + "/" + ex.id];
     const state = !d ? "" : d.best === 1 ? "★" : "✓";
     return h("a", { class: "card ex" + (d ? " done" : ""), href: "#/e/" + u.id + "/" + ex.id + (back ? "?" + back : "") },
-      h("span", { class: "ico" }, ex.icon),
-      h("span", { class: "ctext" }, h("b", {}, ex.label), h("small", {}, ex.title)),
-      h("span", { class: "tag lvl" }, ex.level), h("span", { class: "state" }, state));
+      h("span", { class: "ico", "aria-hidden": "true" }, ex.icon),
+      h("span", { class: "ctext" }, h("b", {}, ex.label), h("small", {}, (ctx ? ctx + " · " : "") + ex.title)),
+      h("span", { class: "tag lvl" }, ex.level),
+      h("span", { class: "state", "aria-label": !d ? null : d.best === 1 ? "Hecho sin fallos" : "Hecho" }, state));
+  }
+  function seqCard(u, s, kind, back, ctx) {
+    const done = isDone(u, "seq:" + s.id);
+    const mins = s.timer ? Math.round(s.timer / 60) + " min" : null;
+    return h("a", { class: "card unit" + (done ? " done" : ""), href: "#/" + kind + "/" + u.id + "/" + s.id + (back ? "?" + back : "") },
+      h("span", { class: "ico", "aria-hidden": "true" }, s.icon),
+      h("span", { class: "ctext" }, h("b", {}, s.title), h("small", {}, (ctx ? ctx + " · " : "") + s.desc)),
+      mins ? h("span", { class: "tag lvl" }, mins) : null,
+      h("span", { class: "state", "aria-label": done ? "Hecho" : null }, done ? "✓" : ""));
   }
 
+  // Fila de una unidad en la ruta.
+  function unitRow(u, o) {
+    o = o || {};
+    const s = ustat(u), pl = PLACE[u.id];
+    return h("a", { class: "unode " + blkClass(u) + " is-" + s.status + (o.next ? " is-next" : ""), href: "#/u/" + u.id },
+      ring(s.pct, 46, s.status === "done" ? "✓" : u.icon),
+      h("span", { class: "ctext" },
+        h("span", { class: "utitle" }, h("b", {}, u.title), o.next ? h("span", { class: "tag now" }, "Siguiente paso") : null),
+        h("small", {}, u.subtitle),
+        o.why !== false && pl.why ? h("small", { class: "why" }, pl.why) : null),
+      h("span", { class: "umeta" },
+        o.chapter ? chip("Capítulo " + pl.ch.n) : chip(u.block || "Unidad"),
+        h("small", {}, s.status === "new" ? STATUS.new : s.status === "done" ? STATUS.done : s.d + " / " + s.t)));
+  }
+
+  // Mapa de la ruta: capítulos desplegables con sus unidades. o.open: todos abiertos.
+  function pathMap(o) {
+    o = o || {};
+    const nx = nextStep(), all = overall();
+    const items = CHAPTERS.map(function (c) {
+      const st = c.units.map(x => ustat(x.u)), nd = st.filter(s => s.status === "done").length;
+      const d = st.reduce((n, s) => n + s.d, 0), t = st.reduce((n, s) => n + s.t, 0);
+      const complete = nd === c.units.length, cur = !!nx && PLACE[nx.u.id].ch === c;
+      return h("li", {}, h("details", { class: "chapter" + (complete ? " complete" : "") + (cur ? " current" : ""), open: o.open || cur },
+        h("summary", {},
+          h("span", { class: "chnum", "aria-hidden": "true" }, complete ? "✓" : String(c.n)),
+          h("span", { class: "ctext" },
+            h("small", { class: "eyebrow" }, "Capítulo " + c.n + (c.report ? " · " + c.report : "")),
+            h("b", {}, c.title), c.goal ? h("small", {}, c.goal) : null),
+          h("span", { class: "chprog" }, h("small", {}, nd + " / " + c.units.length + (c.units.length === 1 ? " unidad" : " unidades")), bar(t ? d / t : 0, "Progreso del capítulo")),
+          h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+        h("div", { class: "chbody" },
+          c.why ? h("p", { class: "chwhy" }, c.why) : null,
+          h("ol", { class: "units" }, c.units.map(x => h("li", {}, unitRow(x.u, { next: !!nx && nx.u === x.u })))))));
+    });
+    if (CUR.goal && all.mocksT) items.push(h("li", {}, h("a", { class: "unode goal" + (all.mocks === all.mocksT ? " is-done" : ""), href: "#/examen" },
+      ring(all.mocks / all.mocksT, 46, "🎓"),
+      h("span", { class: "ctext" }, h("b", {}, CUR.goal.title), h("small", {}, CUR.goal.text)),
+      h("span", { class: "umeta" }, h("small", {}, all.mocks + " / " + all.mocksT + " simulacros")))));
+    return h("ol", { class: "path" }, items);
+  }
+
+  // ---------- vistas ----------
   const V = {};
   V.home = function () {
-    const total = UNITS.reduce((n, u) => n + u.exercises.length, 0);
-    const doneN = Object.keys(P.done).length;
-    page("English B2 · C1", "Un mismo banco de ejercicios con tres maneras de entrar.",
-      h("div", { class: "doors" },
-        h("a", { class: "door a", href: "#/biblioteca" }, h("span", { class: "big" }, "📚"), h("b", {}, "Biblioteca"), h("small", {}, "Por tema. Cada etapa explica algo y lo practica a continuación.")),
-        h("a", { class: "door b", href: "#/examen" }, h("span", { class: "big" }, "🎓"), h("b", {}, "Examen"), h("small", {}, "Por parte de examen, con simulacros cronometrados.")),
-        h("a", { class: "door c", href: "#/misiones" }, h("span", { class: "big" }, "🧭"), h("b", {}, "Juegos y misiones"), h("small", {}, "La parte lúdica, aparte del estudio."))),
-      h("div", { class: "stats" },
-        h("div", {}, h("b", {}, doneN + " / " + total), h("small", {}, "ejercicios hechos")),
-        h("div", {}, h("b", {}, String(failCount())), h("small", {}, "fallos por repasar")),
-        h("div", {}, h("b", {}, String(UNITS.length)), h("small", {}, UNITS.length === 1 ? "unidad" : "unidades"))),
-      failCount() ? h("p", {}, h("a", { class: "btn primary", href: "#/repaso" }, "Repasar mis fallos")) : null);
+    const o = overall(), nx = nextStep(), nf = failCount();
+    const head = h("header", { class: "hero" },
+      h("div", { class: "hero-text" },
+        h("p", { class: "eyebrow" }, "Tu plan de inglés"),
+        h("h1", {}, CUR.title || "English B2 · C1"),
+        h("p", { class: "muted" }, CUR.tagline || "Teoría breve y práctica inmediata, unidad a unidad.")),
+      h("div", { class: "hero-ring" }, ring(o.pct, 104, pc(o.pct), "big"), h("small", { class: "muted" }, o.d + " de " + o.t + " ejercicios")));
+
+    let cont;
+    if (nx) {
+      const pl = PLACE[nx.u.id];
+      cont = h("section", { class: "next " + blkClass(nx.u), "aria-labelledby": "next-h" },
+        h("div", { class: "next-main" },
+          h("p", { class: "eyebrow", id: "next-h" }, !o.d ? "Empieza por aquí" : nx.resumed ? "Continúa donde lo dejaste" : "Siguiente paso recomendado"),
+          h("h2", {}, h("span", { "aria-hidden": "true" }, nx.u.icon + " "), nx.u.title),
+          h("p", { class: "muted" }, "Capítulo " + pl.ch.n + " · " + pl.ch.title),
+          h("p", { class: "next-stage" }, h("b", {}, "Etapa " + (nx.n + 1) + " de " + nx.u.path.length + ": "), nx.st.title, " ", nx.st.level ? h("span", { class: "tag lvl" }, nx.st.level) : null),
+          h("div", { class: "meter" }, bar(nx.s.pct, "Progreso de la unidad"), h("small", { class: "muted" }, nx.s.d + " / " + nx.s.t))),
+        h("a", { class: "btn primary big", href: "#/u/" + nx.u.id }, nx.s.d ? "Continuar" : "Empezar"));
+    } else {
+      cont = h("section", { class: "next blk-otros" }, h("div", { class: "next-main" },
+        h("p", { class: "eyebrow" }, "Ruta completada"),
+        h("h2", {}, "Has terminado todas las unidades"),
+        h("p", { class: "muted" }, "Lo que queda es mantenerlo: simulacros con tiempo y repaso de lo que falles.")),
+        h("a", { class: "btn primary big", href: "#/examen" }, "Ir al examen"));
+    }
+
+    const lvTiles = Object.keys(o.lv).sort().map(k => h("div", {}, h("b", {}, pc(o.lv[k].t ? o.lv[k].d / o.lv[k].t : 0)), h("small", {}, "tramo " + k), bar(o.lv[k].t ? o.lv[k].d / o.lv[k].t : 0, "Tramo " + k)));
+    const stats = h("div", { class: "stats" },
+      h("div", {}, h("b", {}, o.units + " / " + ORDER.length), h("small", {}, "unidades completadas"), bar(ORDER.length ? o.units / ORDER.length : 0, "Unidades completadas")),
+      lvTiles,
+      h("div", {}, h("b", {}, String(o.today)), h("small", {}, o.today === 1 ? "ejercicio hoy" : "ejercicios hoy")));
+
+    const doors = h("div", { class: "doors" },
+      h("a", { class: "door r" + (nf ? " alert" : ""), href: "#/repaso" }, h("span", { class: "big", "aria-hidden": "true" }, "🔁"), h("b", {}, "Repaso"),
+        h("small", {}, nf ? nf + (nf === 1 ? " fallo pendiente" : " fallos pendientes") + ". Mejor antes de seguir." : "Sin fallos pendientes.")),
+      h("a", { class: "door b", href: "#/examen" }, h("span", { class: "big", "aria-hidden": "true" }, "🎓"), h("b", {}, "Examen"),
+        h("small", {}, "Por parte de examen. " + o.mocks + " / " + o.mocksT + " simulacros hechos.")),
+      h("a", { class: "door c", href: "#/misiones" }, h("span", { class: "big", "aria-hidden": "true" }, "🎲"), h("b", {}, "Juegos y misiones"),
+        h("small", {}, "Contrarreloj, memory e historias con lo que ya has estudiado.")));
+
+    page({ head, title: "" }, null, cont, stats,
+      h("h2", { class: "sec" }, "Accesos rápidos"), doors,
+      h("div", { class: "sechead" }, h("h2", { class: "sec" }, "Tu ruta"), h("a", { href: "#/ruta" }, "Ver el temario completo →")),
+      pathMap({}));
   };
 
-  V.biblioteca = function () {
-    const ORDER = ["Verbos", "Oración", "Palabra", "Pronunciación"];
-    const blocks = [...new Set(UNITS.map(u => u.block || "Otros"))]
-      .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
-    page("Biblioteca", "Unidades por tema.",
-      blocks.map(b => [h("h2", {}, b), h("div", { class: "list" }, UNITS.filter(u => (u.block || "Otros") === b).map(function (u) {
-        const n = u.exercises.filter(e => P.done[u.id + "/" + e.id]).length;
-        return h("a", { class: "card unit", href: "#/u/" + u.id }, h("span", { class: "ico" }, u.icon),
-          h("span", { class: "ctext" }, h("b", {}, u.title), h("small", {}, u.subtitle)),
-          h("span", { class: "tag" }, n + " / " + u.exercises.length));
-      }))]));
-  };
+  // Temario completo: por capítulos (ruta) o por bloques temáticos.
+  function syllabus(mode) {
+    const seg = h("div", { class: "seg", role: "group", "aria-label": "Ordenar el temario" },
+      h("a", { class: "btn" + (mode === "ruta" ? " on" : ""), href: "#/ruta", "aria-current": mode === "ruta" ? "true" : null }, "Por capítulos"),
+      h("a", { class: "btn" + (mode === "bloques" ? " on" : ""), href: "#/biblioteca", "aria-current": mode === "bloques" ? "true" : null }, "Por bloques"));
+    if (mode === "ruta") return page("Ruta", "El temario en el orden recomendado, con el motivo de cada paso. Puedes entrar en cualquier unidad cuando quieras.", seg, pathMap({ open: true }));
+    const names = Object.keys(BLOCKS).concat([...new Set(UNITS.map(u => u.block || "Otros"))].filter(b => !BLOCKS[b]));
+    const nx = nextStep();
+    page("Temario por bloques", "Las mismas unidades, agrupadas por tema. Útil para buscar algo concreto.", seg,
+      names.map(function (b) {
+        const us = ORDER.filter(u => (u.block || "Otros") === b); if (!us.length) return null;
+        return h("section", { class: "block blk-" + ((BLOCKS[b] || {}).key || "otros") },
+          h("h2", { class: "sec blockh" }, h("span", { class: "dot", "aria-hidden": "true" }), b),
+          (BLOCKS[b] || {}).desc ? h("p", { class: "muted blockd" }, BLOCKS[b].desc) : null,
+          h("div", { class: "units flat" }, us.map(u => unitRow(u, { chapter: true, why: false, next: !!nx && nx.u === u }))));
+      }));
+  }
+  V.ruta = () => syllabus("ruta");
+  V.biblioteca = () => syllabus("bloques");
 
   // IPA discreto: tras la primera aparición de cada palabra del diccionario de la unidad
   // se añade su transcripción en pequeño; al pulsarla, suena.
@@ -547,14 +726,34 @@
     }
   }
 
-  // Unidad: recorrido por etapas. Los ejercicios se despliegan en la propia página.
+  // Unidad: su sitio en la ruta, recorrido por etapas y pruebas finales. Los ejercicios se despliegan en la propia página.
   V.u = function (id) {
-    const u = unit(id); if (!u) return go("#/biblioteca");
+    const u = unit(id); if (!u) return go("#/ruta");
+    const pl = PLACE[u.id], pv = ORDER[pl.i - 1], nxU = ORDER[pl.i + 1];
     const S = []; // por etapa: { box, els[], open[] , refresh }
     const ipaSeen = new Set(); // cada palabra difícil lleva IPA solo la primera vez que sale en la unidad
     let firstOpen = -1;
     const reveal = el => el.scrollIntoView({ behavior: "smooth", block: "start" });
-    u.path.forEach(function (st, n) {
+
+    // Cabecera: se actualiza cada vez que se termina un ejercicio.
+    const ringBox = h("div", { class: "uring" }), levels = h("div", { class: "levels" }), status = h("span", { class: "tag" }), contBox = h("div", { class: "row" });
+    function refreshHead() {
+      const s = ustat(u);
+      ringBox.innerHTML = ""; ringBox.append(ring(s.pct, 84, s.status === "done" ? "✓" : u.icon, "big"));
+      status.textContent = STATUS[s.status]; status.className = "tag st-" + s.status;
+      levels.innerHTML = "";
+      Object.keys(s.lv).sort().forEach(k => levels.append(h("div", { class: "level" },
+        h("span", {}, h("b", {}, "Tramo " + k), h("small", { class: "muted" }, " " + s.lv[k].d + " / " + s.lv[k].t)), bar(s.lv[k].t ? s.lv[k].d / s.lv[k].t : 0, "Tramo " + k))));
+      contBox.innerHTML = "";
+      if (s.next >= 0 && S[s.next]) contBox.append(btn((s.d ? "Continuar: " : "Empezar: ") + "etapa " + (s.next + 1) + " · " + u.path[s.next].title, function () {
+        const n = ustat(u).next; if (n < 0 || !S[n]) return;
+        S[n].box.open = true; reveal(S[n].box); S[n].box.querySelector("summary").focus({ preventScroll: true });
+      }, "primary"));
+      else if (s.t) contBox.append(h("span", { class: "donemsg" }, "Etapas completadas. "), nxU ? h("a", { class: "btn primary", href: "#/u/" + nxU.id }, "Siguiente unidad: " + nxU.title + " →") : h("a", { class: "btn primary", href: "#/examen" }, "Ir al examen →"));
+      if (s.xt) contBox.append(btn("Simulacro, misiones y juegos (" + s.xd + " / " + s.xt + ")", () => reveal(extras), "ghost"));
+    }
+
+    (u.path || []).forEach(function (st, n) {
       const exs = st.steps.filter(x => x.ex), me = { els: [], open: [] };
       const count = h("span", { class: "tag" }), num = h("span", { class: "num" });
       me.refresh = function () {
@@ -572,21 +771,22 @@
         }
         const ex = exOf(u, x.ex), key = u.id + "/" + ex.id;
         const state = h("span", { class: "state" }), panel = h("div", { class: "inline", hidden: true });
-        const head = h("button", { class: "card ex", type: "button", "aria-expanded": "false" }, h("span", { class: "ico" }, ex.icon),
+        const head = h("button", { class: "card ex", type: "button", "aria-expanded": "false" }, h("span", { class: "ico", "aria-hidden": "true" }, ex.icon),
           h("span", { class: "ctext" }, h("b", {}, ex.label), h("small", {}, ex.title)),
-          ex.exam ? h("span", { class: "tag exam" }, ex.exam) : null, state, h("span", { class: "chev" }, "▾"));
+          ex.exam ? h("span", { class: "tag exam" }, ex.exam) : null, state, h("span", { class: "chev", "aria-hidden": "true" }, "▾"));
         const wrap = h("div", { class: "practice" }, h("div", { class: "kind" }, x.pre ? "🔍 Antes de la teoría" : "✏️ Práctica"), head, panel);
         const mark = function () { const d = P.done[key]; state.textContent = !d ? "" : d.best === 1 ? "★" : "✓"; head.classList.toggle("done", !!d); };
         const close = function () { panel.hidden = true; panel.innerHTML = ""; wrap.classList.remove("open"); head.setAttribute("aria-expanded", "false"); if ("speechSynthesis" in window) speechSynthesis.cancel(); };
         const open = function (o) {
           panel.hidden = false; wrap.classList.add("open"); head.setAttribute("aria-expanded", "true");
           playExercise(u, ex, panel, o || {}, function (res, body) {
-            mark(); me.refresh();
+            mark(); me.refresh(); refreshHead();
             const fails = P.fails[key] || [], nx = st.steps[i + 1];
             let next = null;
             if (nx && nx.ex) next = btn("Siguiente ejercicio ↓", () => { close(); me.open[i + 1](); reveal(me.els[i + 1]); }, "primary");
             else if (nx) next = btn("Seguir con la teoría ↓", () => { close(); reveal(me.els[i + 1]); }, "primary");
             else if (S[n + 1]) next = btn("Siguiente etapa ↓", () => { close(); S[n + 1].box.open = true; reveal(S[n + 1].box); }, "primary");
+            else next = btn("Fin de las etapas: pruebas de la unidad ↓", () => { close(); reveal(extras); }, "primary");
             body.append(verdict(res), h("div", { class: "row" }, btn("Repetir", () => open({})),
               fails.length && R[ex.type].length === 4 ? btn("Repasar solo los fallos (" + fails.length + ")", () => open({ only: fails.slice() })) : null,
               btn("Cerrar", () => { close(); reveal(wrap); }), next));
@@ -601,17 +801,52 @@
       if (!me.refresh() && firstOpen < 0) { firstOpen = n; me.box.open = true; }
       S.push(me);
     });
-    page(u.icon + " " + u.title, u.subtitle,
-      h("p", {}, h("a", { href: "#/biblioteca" }, "← Biblioteca")),
-      h("p", { class: "muted" }, "Sigue las etapas en orden. Cada ejercicio se abre aquí mismo al pulsarlo."),
-      S.map(x => x.box),
-      (u.games || []).length ? h("p", {}, h("a", { href: "#/misiones" }, "🎲 Los juegos y misiones de esta unidad están aparte →")) : null);
-    if (firstOpen > 0) S[firstOpen].box.scrollIntoView();
+
+    // Etapas agrupadas por tramo (B2, C1)
+    const stages = [];
+    (u.path || []).forEach(function (st, n) {
+      if (st.level && (n === 0 || u.path[n - 1].level !== st.level)) stages.push(h("h3", { class: "tramo" }, "Tramo " + st.level));
+      stages.push(S[n].box);
+    });
+
+    const extraCards = [].concat(
+      u.mock ? [seqCard(u, u.mock, "x", "u")] : [],
+      (u.missions || []).map(m => seqCard(u, m, "m", "u")),
+      (u.games || []).map(g => exCard(u, exOf(u, g), "u")));
+    const extras = h("section", { class: "extras", id: "extras", "aria-labelledby": "extras-h" },
+      h("h2", { class: "sec", id: "extras-h" }, "Pon a prueba la unidad"),
+      h("p", { class: "muted" }, "Para después de las etapas: un simulacro con cuenta atrás, misiones y juegos con lo que acabas de practicar."),
+      h("div", { class: "list" }, extraCards));
+
+    const head = h("header", { class: "uhead " + blkClass(u) },
+      h("nav", { class: "crumbs", "aria-label": "Dónde estás" },
+        h("a", { href: "#/ruta" }, "Ruta"), h("span", { "aria-hidden": "true" }, " › "), h("span", {}, "Capítulo " + pl.ch.n + " · " + pl.ch.title)),
+      h("div", { class: "uhead-main" }, ringBox,
+        h("div", { class: "uhead-text" },
+          h("div", { class: "tags" }, chip(u.block || "Unidad"), h("span", { class: "tag lvl" }, "Unidad " + (pl.i + 1) + " de " + ORDER.length), status),
+          h("h1", {}, u.title), h("p", { class: "muted" }, u.subtitle))),
+      pl.why ? h("p", { class: "whynow" }, h("b", {}, "Por qué ahora. "), pl.why) : null,
+      levels, contBox);
+    refreshHead();
+
+    const side = (x, label, cls) => x
+      ? h("a", { class: "card " + cls, href: "#/u/" + x.id }, h("span", { class: "ctext" }, h("small", {}, label), h("b", {}, x.title)))
+      : h("span", { class: "card-gap" });
+    const prevnext = h("nav", { class: "prevnext", "aria-label": "Unidad anterior y siguiente" },
+      side(pv, "← Unidad anterior", "prev"),
+      nxU ? side(nxU, "Unidad siguiente →", "nextu")
+        : h("a", { class: "card nextu", href: "#/examen" }, h("span", { class: "ctext" }, h("small", {}, "Fin de la ruta →"), h("b", {}, (CUR.goal || {}).title || "Examen"))));
+
+    page({ head, title: u.title }, null,
+      h("h2", { class: "sec" }, "Etapas"),
+      h("p", { class: "muted" }, "Síguelas en orden: cada una explica algo y lo practica a continuación. Los ejercicios se abren aquí mismo."),
+      stages, extras.querySelector(".card") ? extras : null, prevnext);
   };
 
   V.e = function (uid, exid, back) {
-    const u = unit(uid), ex = u && exOf(u, exid); if (!ex) return go("#/biblioteca");
+    const u = unit(uid), ex = u && exOf(u, exid); if (!ex) return go("#/ruta");
     const backHash = back === "examen" ? "#/examen" : back === "misiones" ? "#/misiones" : "#/u/" + uid;
+    const backLabel = back === "examen" ? "Examen" : back === "misiones" ? "Juegos y misiones" : u.title;
     // Dentro del recorrido, el botón principal lleva al paso siguiente de la etapa.
     let nextA = h("a", { class: "btn primary", href: backHash }, "Volver");
     const st = !back && (u.path || []).find(s => s.steps.some(x => x.ex === exid));
@@ -621,7 +856,7 @@
         : h("a", { class: "btn primary", href: backHash }, nx ? "Seguir con la teoría →" : "Etapa completada: volver a la unidad");
     }
     const stage = h("div", {});
-    page("", "", h("p", {}, h("a", { href: backHash }, "← Volver")), stage);
+    page({ head: backLink(backHash, backLabel), title: ex.label + " · " + u.title }, null, stage);
     (function run(opts) {
       playExercise(u, ex, stage, opts, function (res, body) {
         const fails = P.fails[uid + "/" + exid] || [];
@@ -633,32 +868,71 @@
     })({});
   };
 
+  // Examen: simulacros y ejercicios agrupados por parte de examen. La etiqueta de cada ejercicio
+  // («C1 Advanced · Writing Part 2 (informe)») se separa en examen, parte y género.
+  let examFilter = "";
+  const SKILLS = ["Use of English", "Reading", "Writing", "Listening", "Speaking", "Otros"];
+  function examInfo(label) {
+    const i = label.indexOf(" · "), exam = i < 0 ? "" : label.slice(0, i);
+    const rest = i < 0 ? label : label.slice(i + 3);
+    const m = rest.match(/^(.*?)\s*\((.*)\)\s*$/);
+    let part = (m ? m[1] : rest).trim();
+    if (/^Speaking/.test(part)) part = "Speaking";
+    return { exam, part, genre: m ? m[2] : "", skill: (part.match(/^(Use of English|Writing|Speaking|Reading|Listening)/) || [, "Otros"])[1] };
+  }
   V.examen = function () {
-    const groups = {};
-    UNITS.forEach(u => u.exercises.filter(e => e.exam).forEach(e => (groups[e.exam] = groups[e.exam] || []).push([u, e])));
-    page("Examen", "Los mismos ejercicios, ordenados por parte de examen.",
-      h("div", { class: "list" }, UNITS.filter(u => u.mock).map(u => seqCard(u, u.mock, "x"))),
-      Object.keys(groups).sort().map(g => [h("h2", {}, g), h("div", { class: "list" }, groups[g].map(([u, e]) => exCard(u, e, "examen")))]),
-      h("p", { class: "muted" }, "Las partes de comprensión, writing y la mediación de la EOI se añadirán con el resto del temario."));
+    const exams = new Set(), groups = {};
+    ORDER.forEach(u => u.exercises.filter(e => e.exam).forEach(function (e) {
+      const inf = examInfo(e.exam);
+      inf.exam.split(/\s*\/\s*/).filter(Boolean).forEach(x => exams.add(x));
+      if (examFilter && !inf.exam.includes(examFilter)) return;
+      (groups[inf.part] = groups[inf.part] || []).push([u, e, inf]);
+    }));
+    const o = overall();
+    const seg = h("div", { class: "seg", role: "group", "aria-label": "Filtrar por examen" },
+      [""].concat([...exams].sort()).map(x => h("button", { class: "btn" + (examFilter === x ? " on" : ""), type: "button", "aria-pressed": String(examFilter === x), onclick: () => { examFilter = x; const y = window.scrollY; V.examen(); window.scrollTo(0, y); } }, x || "Todos")));
+    const skills = {};
+    Object.keys(groups).sort().forEach(p => (skills[groups[p][0][2].skill] = skills[groups[p][0][2].skill] || []).push(p));
+    const parts = (CUR.examParts || {});
+    page("Examen", "Simulacros con cuenta atrás y los ejercicios de la ruta ordenados por parte de examen.",
+      h("details", { class: "fold" },
+        h("summary", {}, h("span", { class: "ctext" }, h("b", {}, "Simulacros cronometrados"), h("small", {}, "Uno por unidad: tres partes seguidas contra el reloj.")), h("span", { class: "tag" }, o.mocks + " / " + o.mocksT), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+        h("div", { class: "list" }, ORDER.filter(u => u.mock).map(u => seqCard(u, { id: u.mock.id, icon: u.icon, title: u.title, desc: u.mock.title, timer: u.mock.timer }, "x")))),
+      h("div", { class: "sechead" }, h("h2", { class: "sec" }, "Por parte de examen"), seg),
+      Object.keys(skills).sort((a, b) => SKILLS.indexOf(a) - SKILLS.indexOf(b)).map(sk => [h("h3", { class: "tramo" }, sk), skills[sk].map(function (p) {
+        const list = groups[p], nd = list.filter(([u, e]) => isDone(u, e.id)).length;
+        return h("details", { class: "fold" },
+          h("summary", {}, h("span", { class: "ctext" }, h("b", {}, p), parts[p] ? h("small", {}, parts[p]) : null), h("span", { class: "tag" }, nd + " / " + list.length), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+          h("div", { class: "list" }, list.map(([u, e, inf]) => exCard(u, e, "examen", [inf.exam, inf.genre, u.title].filter(Boolean).join(" · ")))));
+      })]),
+      h("p", { class: "muted note" }, "Las partes de comprensión escrita y oral y la mediación de la EOI todavía no están en el temario."));
   };
 
-  function seqCard(u, s, kind) {
-    return h("a", { class: "card unit", href: "#/" + kind + "/" + u.id + "/" + s.id }, h("span", { class: "ico" }, s.icon),
-      h("span", { class: "ctext" }, h("b", {}, s.title), h("small", {}, s.desc)),
-      P.done[u.id + "/seq:" + s.id] ? h("span", { class: "state" }, "✓") : null);
-  }
+  // Juegos y misiones, unidad a unidad y en el orden de la ruta.
   V.misiones = function () {
-    page("Juegos y misiones", "La parte lúdica, separada del estudio. Mejor después de haber hecho las etapas de la unidad.",
-      h("h2", {}, "Misiones"),
-      h("div", { class: "list" }, UNITS.flatMap(u => (u.missions || []).map(m => seqCard(u, m, "m")))),
-      h("h2", {}, "Juegos sueltos"),
-      h("div", { class: "list" }, UNITS.flatMap(u => (u.games || []).map(g => exCard(u, exOf(u, g), "misiones")))));
+    const nx = nextStep();
+    page("Juegos y misiones", "La parte lúdica, separada del estudio. Cada bloque usa lo que se practica en su unidad, así que rinde más después de haber hecho sus etapas.",
+      CHAPTERS.map(function (c) {
+        const boxes = c.units.map(function (x) {
+          const u = x.u, s = ustat(u); if (!s.xt) return null;
+          const ms = (u.missions || []).map(m => seqCard(u, m, "m")), gs = (u.games || []).map(g => exCard(u, exOf(u, g), "misiones"));
+          const nd = (u.missions || []).filter(m => isDone(u, "seq:" + m.id)).length + (u.games || []).filter(g => isDone(u, g)).length;
+          if (!ms.length && !gs.length) return null;
+          return h("details", { class: "fold " + blkClass(u), open: !!nx && nx.u === u },
+            h("summary", {}, h("span", { class: "ico", "aria-hidden": "true" }, u.icon),
+              h("span", { class: "ctext" }, h("b", {}, u.title), h("small", {}, STATUS[s.status] === STATUS.new ? "Unidad sin empezar" : "Unidad " + STATUS[s.status].toLowerCase())),
+              h("span", { class: "tag" }, nd + " / " + (ms.length + gs.length)), h("span", { class: "chev", "aria-hidden": "true" }, "▾")),
+            h("div", { class: "list" }, ms, gs));
+        }).filter(Boolean);
+        return boxes.length ? [h("h3", { class: "tramo" }, "Capítulo " + c.n + " · " + c.title), boxes] : null;
+      }));
   };
 
   // Reproduce una secuencia (misión o simulacro): narración y ejercicios alternados, con cuenta atrás opcional.
-  function playSeq(u, seq, backHash) {
-    const stage = h("div", {}), clock = seq.timer ? h("div", { class: "clock fixed" }) : null;
-    page(seq.icon + " " + seq.title, seq.desc, h("p", {}, h("a", { href: backHash }, "← Salir")), clock, stage);
+  function playSeq(u, seq, backHash, backLabel) {
+    const stage = h("div", {}), clock = seq.timer ? h("div", { class: "clock fixed", role: "timer", "aria-label": "Tiempo restante" }) : null;
+    page({ head: h("header", { class: "phead" }, backLink(backHash, backLabel || "Salir"), h("h1", {}, h("span", { "aria-hidden": "true" }, seq.icon + " "), seq.title), h("p", { class: "muted" }, u.title + " · " + seq.desc)), title: seq.title },
+      null, clock, stage);
     let i = 0, S = 0, T = 0, left = seq.timer, tid = null, ended = false;
     const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
     if (clock) {
@@ -675,7 +949,7 @@
       stage.innerHTML = "";
       P.done[u.id + "/seq:" + seq.id] = { d: Date.now() }; save();
       stage.append(h("h2", {}, timeout ? "Se acabó el tiempo" : "Fin"), verdict({ score: S, total: T || 1 }),
-        h("div", { class: "row" }, btn("Repetir", () => playSeq(u, seq, backHash)), h("a", { class: "btn primary", href: backHash }, "Volver")));
+        h("div", { class: "row" }, btn("Repetir", () => playSeq(u, seq, backHash, backLabel)), h("a", { class: "btn primary", href: backHash }, "Volver")));
       window.scrollTo(0, 0);
     }
     (function step() {
@@ -696,28 +970,39 @@
       window.scrollTo(0, 0);
     })();
   }
-  V.m = function (uid, id) { const u = unit(uid), m = u && (u.missions || []).find(x => x.id === id); if (!m) return go("#/misiones"); playSeq(u, m, "#/misiones"); };
-  V.x = function (uid) { const u = unit(uid); if (!u || !u.mock) return go("#/examen"); playSeq(u, u.mock, "#/examen"); };
+  V.m = function (uid, id, back) {
+    const u = unit(uid), m = u && (u.missions || []).find(x => x.id === id); if (!m) return go("#/misiones");
+    if (back === "u") playSeq(u, m, "#/u/" + uid, u.title); else playSeq(u, m, "#/misiones", "Juegos y misiones");
+  };
+  V.x = function (uid, id, back) {
+    const u = unit(uid); if (!u || !u.mock) return go("#/examen");
+    if (back === "u") playSeq(u, u.mock, "#/u/" + uid, u.title); else playSeq(u, u.mock, "#/examen", "Examen");
+  };
 
   V.repaso = function () {
     const rows = [];
-    for (const key in P.fails) {
-      const [uid, exid] = key.split("/"), u = unit(uid), ex = u && exOf(u, exid);
-      if (ex && ex.items) rows.push([u, ex, P.fails[key]]);
-    }
-    if (!rows.length) return page("Repaso", "No tienes fallos pendientes. Los ítems que falles aparecerán aquí hasta que los aciertes.", h("p", {}, h("a", { class: "btn primary", href: "#/biblioteca" }, "Ir a la biblioteca")));
+    ORDER.forEach(u => u.exercises.forEach(function (ex) {
+      const f = P.fails[u.id + "/" + ex.id];
+      if (f && f.length && ex.items) rows.push([u, ex]);
+    }));
+    if (!rows.length) return page("Repaso", "No tienes fallos pendientes. Los ítems que falles aparecerán aquí hasta que los aciertes.", h("p", {}, h("a", { class: "btn primary", href: "#/" }, "Volver a la ruta")));
     const stage = h("div", {});
-    page("Repaso", "Solo los ítems que fallaste. Al acertarlos, desaparecen de la lista.", stage);
+    page("Repaso", "Solo los ítems que fallaste, en el orden de la ruta. Al acertarlos, desaparecen de la lista.", stage);
     (function list() {
       stage.innerHTML = "";
       const live = rows.filter(r => (P.fails[r[0].id + "/" + r[1].id] || []).length);
       if (!live.length) return V.repaso();
-      stage.append(h("div", { class: "list" }, live.map(function ([u, ex]) {
+      const total = live.reduce((n, r) => n + P.fails[r[0].id + "/" + r[1].id].length, 0);
+      stage.append(h("p", { class: "muted" }, total + (total === 1 ? " ítem pendiente en " : " ítems pendientes en ") + live.length + (live.length === 1 ? " ejercicio." : " ejercicios.")));
+      let prev = null;
+      live.forEach(function ([u, ex]) {
         const f = P.fails[u.id + "/" + ex.id];
-        return h("button", { class: "card ex", type: "button", onclick: function () {
-          playExercise(u, ex, stage, { only: f.slice() }, function (res, body) { body.append(verdict(res), btn("Seguir repasando", list, "primary")); });
-        } }, h("span", { class: "ico" }, ex.icon), h("span", { class: "ctext" }, h("b", {}, ex.label), h("small", {}, ex.title)), h("span", { class: "tag" }, f.length + (f.length === 1 ? " fallo" : " fallos")));
-      })));
+        if (u !== prev) { stage.append(h("h3", { class: "tramo" }, h("span", { "aria-hidden": "true" }, u.icon + " "), u.title)); prev = u; }
+        stage.append(h("button", { class: "card ex", type: "button", onclick: function () {
+          playExercise(u, ex, stage, { only: f.slice() }, function (res, body) { body.append(verdict(res), btn("Seguir repasando", () => { list(); window.scrollTo(0, 0); }, "primary")); });
+          window.scrollTo(0, 0);
+        } }, h("span", { class: "ico", "aria-hidden": "true" }, ex.icon), h("span", { class: "ctext" }, h("b", {}, ex.label), h("small", {}, ex.title)), h("span", { class: "tag bad" }, f.length + (f.length === 1 ? " fallo" : " fallos"))));
+      });
     })();
   };
 
@@ -725,15 +1010,30 @@
   function navBadge() {
     const el = document.getElementById("nfails"); if (!el) return;
     const n = failCount(); el.textContent = n ? String(n) : ""; el.hidden = !n;
+    if (n) el.setAttribute("aria-label", n + (n === 1 ? " fallo pendiente" : " fallos pendientes"));
   }
+  const SECTION = { u: "ruta", e: "ruta", biblioteca: "ruta", m: "misiones", x: "examen" };
+  let started = false;
   function route() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
     const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
-    const name = parts[0] || "home";
-    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.v === name || (a.dataset.v === "biblioteca" && (name === "u" || name === "e")) || (a.dataset.v === "misiones" && name === "m") || (a.dataset.v === "examen" && name === "x")));
-    (V[name] || V.home)(parts[1], parts[2], query);
+    const name = V[parts[0]] ? parts[0] : "home";
+    let section = SECTION[name] || name;
+    if (name === "e" && SECTION[query]) section = SECTION[query]; else if (name === "e" && (query === "examen" || query === "misiones")) section = query;
+    document.querySelectorAll("[data-v]").forEach(function (a) {
+      const on = a.dataset.v === section;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    V[name](parts[1], parts[2], query);
     navBadge();
+    // Al cambiar de vista, el foco pasa al contenido (lectores de pantalla y teclado).
+    if (started && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
+    started = true;
   }
+  const skip = document.querySelector(".skip");
+  if (skip) skip.addEventListener("click", function (e) { e.preventDefault(); app.focus(); app.scrollIntoView(); });
   window.addEventListener("hashchange", route);
   route();
 })();

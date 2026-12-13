@@ -51,6 +51,17 @@ Estado: ✅ hecha · 🔨 en curso · ⏳ pendiente
 - Quitar los textos de «prototipo con una sola unidad».
 - Las pruebas de `test/check.test.js` deben recorrer todas las unidades.
 
+## Ruta y portada
+- El orden de estudio no es el de las tandas (que fue el de redacción), sino el de `data/curriculum.js`: seis capítulos, cada unidad con su «por qué ahora».
+  1. Desmontar los calcos: questions, subject, patterns (informe, prioridades 1-3).
+  2. Que se te entienda a la primera: vowels, consonants, fluency (prioridades 4-5).
+  3. Cada tiempo en su sitio: perfect, narrative, future, cond (punto 4).
+  4. Afinar la palabra: prepositions, determiners, falsefriends, phrasal (puntos 5-7).
+  5. Matizar y dar la vuelta a la frase: modals, passive, reported, relatives.
+  6. Registro C1 y examen: linkers, emphasis, collocations, wordform.
+- Una unidad nueva se añade con su `<script>` en `index.html` y una línea en el capítulo que le toque; si falta en el temario, aparece en «Otras unidades» y la prueba avisa.
+- El motor calcula el progreso solo con los ejercicios de las etapas; juegos, misiones y simulacro cuentan aparte.
+
 ## Reglas para cada unidad
 - Ejercicios originales; los libros solo fijan el temario.
 - Explicaciones en español, ejemplos en inglés británico, con los calcos del español en primer plano.

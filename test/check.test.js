@@ -40,6 +40,18 @@ u.exercises.forEach(function (ex) {
 });
 });
 
+// Temario (data/curriculum.js): cada unidad aparece una sola vez en la ruta y todas existen
+const cur = window.CURRICULUM;
+t(!!cur && Array.isArray(cur.chapters) && cur.chapters.length > 0, "curriculum: faltan los capítulos");
+if (cur && cur.chapters) {
+  const placed = [].concat(...cur.chapters.map(c => c.units.map(x => x.id))), ids = window.UNITS.map(u => u.id);
+  t(new Set(placed).size === placed.length, "curriculum: unidad repetida en la ruta");
+  placed.forEach(id => t(ids.includes(id), `curriculum: la unidad ${id} no existe`));
+  ids.forEach(id => t(placed.includes(id), `curriculum: la unidad ${id} no está en ningún capítulo`));
+  cur.chapters.forEach(c => { t(!!c.title && !!c.goal && !!c.why, `curriculum: capítulo ${c.id} incompleto`); c.units.forEach(x => t(!!x.why, `curriculum: ${x.id} sin motivo`)); });
+  window.UNITS.forEach(u => t(!!(cur.blocks || {})[u.block], `curriculum: bloque sin definir (${u.block})`));
+}
+
 // Casos concretos
 t(norm("I dont know") === norm("I don't know"), "dont sin apóstrofo");
 t(norm("I cant") === norm("I can't"), "cant sin apóstrofo");

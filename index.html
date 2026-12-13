@@ -3,18 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>English B2 · C1</title>
+<title>English B2 → C1</title>
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav aria-label="Secciones">
-  <a href="#/" data-v="home">Inicio</a>
-  <a href="#/biblioteca" data-v="biblioteca">📚 Biblioteca</a>
-  <a href="#/examen" data-v="examen">🎓 Examen</a>
-  <a href="#/misiones" data-v="misiones">🎲 Juegos</a>
-  <a href="#/repaso" data-v="repaso">🔁 Repaso<span class="badge" id="nfails" hidden></span></a>
-</nav>
-<main id="app"><noscript>Esta página necesita JavaScript.</noscript></main>
+<a class="skip" href="#app">Saltar al contenido</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="English, de B2 a C1: inicio">
+    <span class="logo" aria-hidden="true">B2<i>›</i>C1</span>
+    <span class="bname" aria-hidden="true">English</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#/" data-v="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+      <span>Inicio</span></a>
+    <a href="#/ruta" data-v="ruta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>
+      <span>Ruta</span></a>
+    <a href="#/examen" data-v="examen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/><path d="M22 9v5"/></svg>
+      <span>Examen</span></a>
+    <a href="#/misiones" data-v="misiones">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>
+      <span>Juegos</span></a>
+    <a href="#/repaso" data-v="repaso">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.300L4 15"/><path d="M4 20v-5h5"/></svg>
+      <span>Repaso</span><span class="badge" id="nfails" hidden></span></a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><noscript>Esta página necesita JavaScript.</noscript></main>
 <script src="js/check.js"></script>
 <!-- Una línea por unidad -->
 <script src="data/conditionals.js"></script>
@@ -39,6 +57,8 @@
 <script src="data/vowels.js"></script>
 <script src="data/consonants.js"></script>
 <script src="data/fluency.js"></script>
+<!-- Orden de la ruta y textos de la portada -->
+<script src="data/curriculum.js"></script>
 <script src="js/engine.js"></script>
 </body>
 </html>
